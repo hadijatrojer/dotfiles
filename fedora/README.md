@@ -76,7 +76,7 @@ The installer scripts are thin wrappers around shared package lists:
 
 That keeps package choices in one place while allowing different installers:
 
-- `rpm-ostree install` on the host
+- `rpm-ostree install --idempotent` on the host
 - `dnf install -y` inside a toolbox
 
 ## Package Split
