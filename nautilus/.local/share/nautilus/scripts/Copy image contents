@@ -15,11 +15,11 @@ if [[ "$mime" != image/* ]]; then
 fi
 
 # Chrome and Google Docs accept PNG clipboard offers more reliably than other
-# raster MIME types. DMS owns the clipboard and records the normalized offer.
+# raster MIME types.
 if [[ "$mime" == "image/png" ]]; then
-  dms clipboard copy --type image/png <"$path"
+  wl-copy --type image/png <"$path"
 else
-  magick "$path" png:- | dms clipboard copy --type image/png
+  magick "$path" png:- | wl-copy --type image/png
 fi
 
 notify-send -a Nautilus "Image copied" "Ready to paste as PNG."

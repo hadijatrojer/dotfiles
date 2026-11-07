@@ -3,7 +3,7 @@ include ~/.config/sway/theme.conf
 set $mod Mod4
 set $term foot
 set $file_manager nautilus --new-window
-set $menu dms ipc launcher toggle
+set $shell_ipc noctalia msg
 set $browser ~/.local/bin/chrome-launch
 set $quit ~/.config/sway/scripts/session-quit
 set $media ~/.config/sway/scripts/media-control
@@ -68,25 +68,24 @@ for_window [app_id="google-chrome" title="^Meet .+$"] floating enable, sticky en
 for_window [app_id="google-chrome" title="^Meet .+ - Google Chrome$"] sticky disable, floating disable
 for_window [app_id="^(code|vscode)$"] border pixel 3
 for_window [app_id="cider"] border pixel 3
-for_window [app_id="org.quickshell" title="^Authentication$"] floating enable, resize set 760 420, move position center
 for_window [app_id="com.gabm.satty"] floating enable, resize set 90 ppt 90 ppt, move position center
 for_window [app_id="org.satty.Satty"] floating enable, resize set 90 ppt 90 ppt, move position center
 
 exec_always ~/.config/sway/scripts/session-start
 
-bindsym XF86Tools exec dms ipc launcher toggleQuery '?'
+bindsym XF86Tools exec ~/.config/sway/scripts/desktop-actions
 bindsym $mod+t exec $term
 bindsym $mod+f exec $file_manager
 bindsym $mod+b exec $browser
-bindsym $mod+v exec dms ipc clipboard toggle
-bindsym $mod+Tab exec dms ipc launcher toggleQuery ';'
-bindsym $mod+space exec $menu
+bindsym $mod+v exec $shell_ipc panel-toggle clipboard
+bindsym $mod+Tab exec $shell_ipc panel-toggle launcher "/win "
+bindsym $mod+space exec $shell_ipc panel-toggle launcher
 
 bindsym Print exec ~/.config/sway/scripts/screenshot
 bindsym $mod+Shift+s exec ~/.config/sway/scripts/screenshot
 
 bindsym $mod+Shift+q kill
-bindsym Ctrl+Alt+l exec dms ipc lock lock
+bindsym Ctrl+Alt+l exec $shell_ipc session lock
 bindsym Ctrl+Alt+m exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 bindsym XF86Launch5 exec ~/.config/sway/scripts/set-audio-output --sink smsl
 bindsym XF86Launch6 exec ~/.config/sway/scripts/set-audio-output --sink echo

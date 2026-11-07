@@ -10,7 +10,6 @@ This package owns the Sway compositor configuration and session helper scripts.
 - `scripts/session-start` imports the compositor environment and starts the user
   `sway-session.target`.
 - `scripts/session-quit` stops `sway-session.target` before exiting Sway.
-- Launcher, clipboard, lock, and keybinding browser integrations are handled
-  through DMS IPC calls from `config`.
-- DMS itself is started by the user unit in `systemd/.config/systemd/user/`,
-  not directly by Sway.
+- `config` calls Noctalia for the launcher, window search, clipboard history,
+  and lock screen. `scripts/desktop-actions` provides the XF86Tools menu.
+- `sway-session.target` starts the Noctalia user service.

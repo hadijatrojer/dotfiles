@@ -44,7 +44,7 @@ if command -v dbus-update-activation-environment >/dev/null 2>&1; then
 fi
 
 # Stop session services when the compositor exits, whichever way it exits
-# (DMS logout, session-quit, crash). Both sway and swayward emit the i3 IPC
+# (logout, session-quit, crash). Both sway and swayward emit the i3 IPC
 # shutdown event, and swaymsg also returns when the socket closes. Sway runs
 # this script on every reload, so the lock keeps one watcher per compositor.
 start_session_watch() {
@@ -62,7 +62,7 @@ start_session_watch() {
   ' session-watch "${lock}" </dev/null >/dev/null 2>&1
 }
 
-# A previous session may have left DMS failed or rate-limited.
-systemctl --user reset-failed dms.service 2>/dev/null || true
+# A previous session may have left the shell failed or rate-limited.
+systemctl --user reset-failed noctalia.service 2>/dev/null || true
 systemctl --user start sway-session.target
 start_session_watch

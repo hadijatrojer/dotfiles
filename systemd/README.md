@@ -6,7 +6,7 @@ User units managed by this repo live under `.config/systemd/user/`.
 
 - `sway-session.target`: groups desktop-session services started by the Sway
   session script after compositor environment variables are imported.
-- `dms.service`: runs Dank Material Shell as part of `sway-session.target`.
+- `noctalia.service`: runs the desktop shell as part of `sway-session.target`.
 - `gdrive.service`: mounts the `GDrive:` rclone remote at `~/GDrive`.
 - `dropbox-personal.service`: mounts the `Personal Dropbox:` rclone remote at
   `~/Personal Dropbox`.
@@ -57,7 +57,7 @@ systemctl --user daemon-reload
 
 - Desktop startup services are grouped under `sway-session.target`, which is
   started from the Sway session after importing compositor environment
-  variables. This repo attaches `dms.service` to that target and also pulls in
+  variables. This repo attaches `noctalia.service` to that target and also pulls in
   `graphical-session.target` so portal backends can start for screen sharing.
 - After first install, enable the units you actually want rather than assuming
   every unit should be active on every machine.

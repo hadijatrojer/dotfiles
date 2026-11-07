@@ -9,7 +9,7 @@ Typical order:
 
 1. Run `fedora/setup-base.sh` on the host.
 2. Run the desktop setup for the active Fedora Atomic image:
-   - `fedora/setup-sway.sh` for Silverblue with Sway and DMS
+   - `fedora/setup-sway.sh` for Silverblue with Sway and Noctalia
    - `fedora/setup-cosmic.sh` for COSMIC Atomic
 3. Run `fedora/setup-memory.sh` to configure zram and its VM policy.
 4. Run `fedora/setup-mise.sh` to install userland tools.
@@ -56,7 +56,7 @@ That keeps package choices in one place while allowing different installers:
   `lazygit`, basic `neovim`, `node@24`, `ripgrep`, shell formatting/linting
   tools, `uv`, `yazi`, and `zoxide`.
 - Keep Sway packages focused on desktop/session pieces that are launched by
-  the compositor or DMS workflow.
+  the compositor or Noctalia workflow.
 - Let the COSMIC Atomic base image provide the desktop, terminal, portals,
   screenshot tool, and settings. Its package list retains only native Chrome
   for Google Meet, sensor dependencies, and Steam device rules.
@@ -67,7 +67,7 @@ These packages are stowed only on Fedora:
 
 - `chrome`
 - `containers`
-- `dms`
+- `noctalia`
 - `systemd`
 
 From the repo root, `./stow-all.py --apply` handles that automatically.
@@ -75,7 +75,7 @@ From the repo root, `./stow-all.py --apply` handles that automatically.
 If you need the raw command:
 
 ```bash
-stow -t ~ chrome containers dms systemd
+stow -t ~ chrome containers noctalia systemd
 ```
 
 ## Chrome GPU Hangs
@@ -92,8 +92,8 @@ The `chrome` package works around it:
 - `.local/bin/chrome-launch` reads that file, because the Fedora RPM ignores
   it.
 - The `.local/share/applications/google-chrome.desktop` override and the
-  Sway/swayward `Super+b` bindings launch Chrome through the wrapper. DMS's
-  launcher reads the same override.
+  Sway/swayward `Super+b` bindings launch Chrome through the wrapper. The
+  Noctalia launcher reads the same override.
 - `.local/bin/chrome-pwa-wrap` rewrites Chrome-generated web-app launchers
   (`chrome-*.desktop`: Meet, Chat, YouTube, ...) to use the wrapper. Chrome
   owns and rewrites those files, so they are not stowed. Instead,

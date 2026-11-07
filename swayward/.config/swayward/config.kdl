@@ -194,15 +194,6 @@ window-rule {
     sway-for-window-command "sticky disable"
 }
 
-// Polkit prompt from the DMS shell.
-window-rule {
-    match app-id="org.quickshell" title="^Authentication$"
-    open-floating true
-    default-column-width { fixed 760; }
-    default-window-height { fixed 420; }
-    sway-for-window-command "move position center"
-}
-
 // Satty screenshot annotator (both app-id spellings).
 window-rule {
     match app-id="com.gabm.satty"
@@ -269,14 +260,14 @@ binds {
     Super+t       { command "exec foot"; }
     Super+f       { command "exec nautilus --new-window"; }
     Super+b       { command "exec ~/.local/bin/chrome-launch"; }
-    Super+space   { command "exec dms ipc launcher toggle"; }
-    XF86Tools     { command "exec dms ipc launcher toggleQuery '?'"; }
-    Super+v       { command "exec dms ipc clipboard toggle"; }
+    Super+space   { command "exec noctalia msg panel-toggle launcher"; }
+    XF86Tools     { command "exec ~/.config/sway/scripts/desktop-actions"; }
+    Super+v       { command "exec noctalia msg panel-toggle clipboard"; }
     Print         { command "exec ~/.config/sway/scripts/screenshot"; }
     Super+Shift+s { command "exec ~/.config/sway/scripts/screenshot"; }
 
     // Session
-    Ctrl+Alt+l      { command "exec dms ipc lock lock"; }
+    Ctrl+Alt+l      { command "exec noctalia msg session lock"; }
     Ctrl+Alt+Delete { command "exec ~/.config/sway/scripts/session-quit"; }
     Super+Shift+r   { command "reload"; }
 

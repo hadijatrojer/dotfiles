@@ -55,15 +55,10 @@ Core shared values used elsewhere:
 - Shell startup is modular, but prompt colors are set from `zsh/.zsh/tools.zsh`.
 - The prompt uses Latte-aligned accent, error, and toolbox colors.
 
-DMS-managed shell surfaces
+Noctalia-managed shell surfaces
 
-- DMS owns the launcher, lock screen, bar, and control-center visuals at
-  runtime.
-- This repo manages DMS plugins, `settings.json`, `plugin_settings.json`, and
-  the Catppuccin theme under `dms/.config/DankMaterialShell/`. DMS writes
-  settings changes from its UI straight into the repo through the symlinks.
-- DMS `cornerRadius` in `settings.json` should match swayward's
-  `geometry-corner-radius` in `swayward/.config/swayward/config.kdl`.
+- Noctalia owns the launcher, lock screen, bar, and control center.
+- Noctalia uses its stock appearance and preferences saved through its GUI.
 
 ## Update Workflow
 
@@ -78,7 +73,7 @@ When changing colors, keep the stack in sync in this order:
    `btop/.config/btop/themes/catppuccin-mocha.theme` separately if the Mocha
    terminal exceptions should also change.
 5. Re-stow or reload the affected module and verify visually.
-6. Restart DMS if shell-managed surfaces need to pick up the new palette.
+6. Run `noctalia msg config-reload` to refresh shell-managed surfaces.
 
 ## Format Conversions
 
@@ -93,7 +88,7 @@ The same color appears in different syntaxes depending on the target:
 - Sway: reload config and confirm borders, gaps, floating rules, and surfaces match.
 - Foot: open a new terminal and verify background, cursor, and ANSI colors.
 - Btop: start `btop` and confirm the custom theme still loads as expected.
-- DMS: open the launcher, lock screen, or bar surfaces and verify they still
+- Noctalia: open the launcher, lock screen, or bar surfaces and verify they still
   fit the active palette.
 - Zsh: open a normal shell and a toolbox shell to confirm prompt styling.
 

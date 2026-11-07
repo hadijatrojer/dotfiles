@@ -45,8 +45,8 @@ COMMON_PACKAGES = [
 FEDORA_PACKAGES = [
     Package("chrome", REPO_ROOT, no_folding=True),
     Package("containers", REPO_ROOT),
-    Package("dms", REPO_ROOT),
     Package("nautilus", REPO_ROOT),
+    Package("noctalia", REPO_ROOT, no_folding=True),
     Package("systemd", REPO_ROOT),
 ]
 

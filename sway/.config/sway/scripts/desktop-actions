@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+actions=(
+  "Open terminal"
+  "Open files"
+  "Open browser"
+  "Find a window"
+  "Clipboard history"
+  "Take a screenshot"
+  "Lock session"
+)
+
+selection="$(printf '%s\n' "${actions[@]}" | noctalia dmenu -p "Desktop actions")" || exit 0
+case "$selection" in
+"Open terminal") exec foot ;;
+"Open files") exec nautilus --new-window ;;
+"Open browser") exec "$HOME/.local/bin/chrome-launch" ;;
+"Find a window") exec noctalia msg panel-open launcher "/win " ;;
+"Clipboard history") exec noctalia msg panel-open clipboard ;;
+"Take a screenshot") exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/scripts/screenshot" ;;
+"Lock session") exec noctalia msg session lock ;;
+esac

@@ -37,13 +37,13 @@ class NautilusClipboardTests(unittest.TestCase):
         path.write_text(body)
         path.chmod(0o755)
 
-    def test_copy_converts_jpeg_and_publishes_png_through_dms(self) -> None:
+    def test_copy_converts_jpeg_and_publishes_png_through_wayland(self) -> None:
         image = self.root / "photo.jpg"
         image.write_bytes(b"jpeg bytes")
         self._tool("file", "#!/bin/sh\nprintf image/jpeg\n")
         self._tool("magick", '#!/bin/sh\nprintf converted:; cat "$1"\n')
         self._tool(
-            "dms",
+            "wl-copy",
             '#!/bin/sh\nprintf "%s\\n" "$*" >"$TEST_LOG"\ncat >"$TEST_PAYLOAD"\n',
         )
 
@@ -54,7 +54,7 @@ class NautilusClipboardTests(unittest.TestCase):
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.log.read_text(), "clipboard copy --type image/png\n")
+        self.assertEqual(self.log.read_text(), "--type image/png\n")
         self.assertEqual(self.payload.read_bytes(), b"converted:jpeg bytes")
 
     def test_paste_converts_chrome_jpeg_offer_to_png_file(self) -> None:

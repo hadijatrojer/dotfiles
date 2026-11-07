@@ -8,8 +8,6 @@ sway_packages=(
   brightnessctl
   # Distrobox host integration for creating and entering mutable dev containers.
   distrobox
-  # Dank Material Shell desktop layer for launcher, bar, and shell UI.
-  dms
   # Wayland-native terminal emulator for the Sway session.
   foot
   # Font Awesome icon fonts used by desktop UI and status surfaces.
@@ -20,6 +18,8 @@ sway_packages=(
   grim
   # Sensor CLI used by status tools such as btop for CPU and board temperatures.
   lm_sensors
+  # Desktop shell for the launcher, bar, notifications, and lock screen.
+  noctalia
   # MPRIS media control CLI used by media keybind scripts.
   playerctl
   # Wayland region selector used with grim for interactive screenshots.

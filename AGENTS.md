@@ -10,8 +10,8 @@ files that end up under `$HOME`, usually inside nested hidden paths such as
   `sway/.config/sway/` (`config`, `theme.conf`, `scripts/`);
   `swayward/.config/swayward/config.kdl` (KDL port of the Sway config; it
   calls `sway/.config/sway/scripts/`, so stow both)
-- Launcher, shell plugins, and terminal:
-  `dms/.config/DankMaterialShell/` (settings, theme, plugins),
+- Desktop shell and terminal:
+  `noctalia/.config/noctalia/` (settings),
   `foot/.config/foot/foot.ini`
 - Shell and editor:
   `zsh/.zshrc`, `vscode/settings.json`
@@ -111,10 +111,10 @@ No formal automated suite exists. Validation is per-file and per-module.
   verify behavior manually.
 - For Foot changes, open the app and verify appearance or behavior
   directly.
-- For DMS-related desktop changes, restart DMS once if the shell service,
-  launcher, lock screen, bar behavior, or repo-managed DMS plugins changed.
+- For Noctalia changes, reload its config or restart the affected service
+  and verify the relevant desktop behavior.
 - For theming work, read `THEME.md` first and keep palette changes synchronized
-  across Sway, Foot, Btop, DMS-managed surfaces, and any shell prompt
+  across Sway, Foot, Btop, and any shell prompt
   accents.
 - For systemd changes, run `systemctl --user daemon-reload` and test the
   relevant unit start or restart path.

@@ -1,6 +1,6 @@
 # Dotfiles
 
-GNU Stow-based Linux dotfiles with a Sway + DMS desktop stack.
+GNU Stow-based Linux dotfiles with a Sway + Noctalia desktop stack.
 
 ## Repository Shape
 
@@ -9,11 +9,11 @@ GNU Stow-based Linux dotfiles with a Sway + DMS desktop stack.
 - Agent tooling:
   `pi` (pi coding-agent extensions), `skills` (portable agent skills)
 - Desktop behavior:
-  `dms`, `nautilus`, `sway`, `swayward`
+  `nautilus`, `noctalia`, `sway`, `swayward`
 - Helper scripts:
   `scripts`
 - Fedora-only user assets:
-  `containers`, `dms`, `nautilus`, `systemd`
+  `containers`, `nautilus`, `noctalia`, `systemd`
 
 Most top-level directories are Stow packages. The main exception is `fedora/`,
 which contains bootstrap scripts and package-list helpers rather than a Stow
@@ -38,13 +38,13 @@ The helper applies:
 - Common packages:
   `btop`, `foot`, `pi`, `scripts`, `skills`, `sway`, `swayward`, `zsh`
 - Fedora-only packages when running on Fedora:
-  `containers`, `dms`, `nautilus`, `systemd`
+  `containers`, `nautilus`, `noctalia`, `systemd`
 
 If you prefer raw GNU Stow commands:
 
 ```bash
 stow -nv btop foot pi scripts skills sway swayward zsh
-stow -nv containers dms nautilus systemd
+stow -nv containers nautilus noctalia systemd
 ```
 
 `vscode/` is kept for reference only and is not stowed: Flatpak VS Code reads
@@ -113,9 +113,8 @@ example `distrobox-host-exec ./stow-all.py --check`.
 
 Screen sharing depends on the user session bringing up `graphical-session.target`
 and the portal backends, which are wired through `systemd/.config/systemd/user/`.
-The DMS shell is started by `systemd/.config/systemd/user/dms.service` through
-`sway-session.target`; repo-managed DMS plugins live under
-`dms/.config/DankMaterialShell/plugins/`.
+The session target starts `noctalia.service` on both Sway and Swayward.
+See [Noctalia setup and migration](noctalia/README.md).
 
 ## User Services
 
