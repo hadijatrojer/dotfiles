@@ -58,7 +58,8 @@ Core shared values used elsewhere:
 Noctalia-managed shell surfaces
 
 - Noctalia owns the launcher, lock screen, bar, and control center.
-- Noctalia uses its stock appearance and preferences saved through its GUI.
+- Noctalia uses its stock palette and the preferences in
+  `noctalia/.config/noctalia/dotfiles.toml`.
 
 ## Update Workflow
 
