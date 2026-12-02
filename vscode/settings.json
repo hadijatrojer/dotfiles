@@ -1,5 +1,4 @@
 {
-  "dev.containers.dockerPath": "podman",
   "editor.cursorBlinking": "solid",
   "editor.fontFamily": "'JetBrainsMono NF'",
   "editor.minimap.enabled": false,

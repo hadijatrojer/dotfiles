@@ -1,0 +1,166 @@
+# gardenpc NixOS migration spec
+
+Inventory from 2026-12-02. The proposed install starts with the existing work and desktop workflows, then adds applications where there is a clear use for them.
+
+## Inventory
+
+- **Machine** — GEEKOM A6, BIOS 2.40_6800H, Rembrandt Radeon iGPU (1002:1681), Intel AX210 Wi-Fi, Realtek RTL8125 Ethernet. Fedora Silverblue 45, Linux 7.3.6, Mesa 26.2.7. One internal 476.9 GiB NVMe with EFI, ext4 boot and Btrfs. The current deployment uses Chrome Beta and a locally layered Swayward beta.
+- **Desktop** — Swayward and Sway, Noctalia, Foot and Nautilus. HDMI-A-1 on the left at scale 1, HDMI-A-2 on the right at scale 1.875. The displays advertise 1920×1200 and 3840×2160 respectively. Verify active refresh and mode before testing. Keep GB keyboard, workspace assignments, and SMSL/Echo audio shortcuts. [Desktop config](../swayward/.config/swayward/config.kdl)
+- **Host additions** — binutils, brightnessctl, Distrobox, Font Awesome, Foot, GCC/C++, Git, Git LFS, Chrome, grim, lm-sensors, make, Noctalia, playerctl, rclone, slurp, smartmontools, Steam controller udev rules, Stow, Sway/Swayward, tmux, wlr-randr, wlr portal, xdg-terminal-exec, Xwayland Satellite and zsh. Deployment metadata includes both the current and previous installs.
+- **Local tools** — mise has bat, btop, eza, fastfetch, fd, fzf, gcloud, gdu, gh, debrief, mdroots, ramble, zk, glow, jj, just, lazygit, marp-cli, Neovim, Node, Prettier, ripgrep, ShellCheck, shfmt, SQLite, Taplo, tokei, Tree-sitter, uv, Yazi and zoxide. Local binaries and npm globals include Codex, Rex, mu, mule, murmur, museum, muzzle, Ruff, ty, bash-language-server, TypeScript, typescript-language-server and VS Code language servers. The repo has pi extensions. Confirm pi's install source if it is still used.
+- **Apps outside Flatpak** — ChatGPT desktop launcher invokes a Distrobox named `chatgpt`. Chrome PWAs include Meet, Chat, Drive, Teams and YouTube. The AppImages directory contains no binaries.
+- **Services and state** — On-disk enabled links for GDrive and both Dropbox mounts, GDrive warmup, Flatpak updates, Cider watchdog, sensor logger, `dev` Toolbox start, Podman and Rex sockets, and Museum timer. Noctalia is wired to the Sway session target. PostgreSQL 17 Quadlet and the rootless `pg_data` volume exist, alongside three anonymous volumes. Live status and container recipes remain to be checked. [User units](../systemd/.config/systemd/user/) · [PostgreSQL Quadlet](../containers/.config/containers/systemd/postgres.container)
+
+### Installed Flatpaks
+
+Scope and origin are from the local installation. Satty is on its custom v0.22.0 branch. All other entries use the stable branch.
+
+| App | ID | Scope | Origin |
+| --- | --- | --- | --- |
+| Pods | `com.github.marhkb.Pods` | system | flathub |
+| Flatseal | `com.github.tchx84.Flatseal` | system | fedora |
+| Blanket | `com.rafaelmardojai.Blanket` | system | flathub |
+| RustDesk | `com.rustdesk.RustDesk` | system | flathub |
+| pwvucontrol | `com.saivert.pwvucontrol` | system | flathub |
+| Steam | `com.valvesoftware.Steam` | system | flathub |
+| Visual Studio Code | `com.visualstudio.code` | system | flathub |
+| Shortwave | `de.haeckerfelix.Shortwave` | system | flathub |
+| Memorado | `im.bernard.Memorado` | system | flathub |
+| Warehouse | `io.github.flattool.Warehouse` | system | flathub |
+| Valuta | `io.github.idevecore.Valuta` | system | flathub |
+| BMI | `io.github.philippkosarev.bmi` | system | flathub |
+| Mission Center | `io.missioncenter.MissionCenter` | system | flathub |
+| Gear Lever | `it.mijorus.gearlever` | system | flathub |
+| Fedora Media Writer | `org.fedoraproject.MediaWriter` | system | fedora |
+| Calculator | `org.gnome.Calculator` | system | fedora |
+| Calendar | `org.gnome.Calendar` | system | fedora |
+| Characters | `org.gnome.Characters` | system | fedora |
+| Connections | `org.gnome.Connections` | system | fedora |
+| Contacts | `org.gnome.Contacts` | system | fedora |
+| Déjà Dup Backups | `org.gnome.DejaDup` | system | fedora |
+| Extensions | `org.gnome.Extensions` | system | fedora |
+| Logs | `org.gnome.Logs` | system | fedora |
+| Image Viewer | `org.gnome.Loupe` | system | fedora |
+| Maps | `org.gnome.Maps` | system | fedora |
+| Sushi | `org.gnome.NautilusPreviewer` | system | fedora |
+| Document Viewer | `org.gnome.Papers` | system | fedora |
+| Camera | `org.gnome.Snapshot` | system | fedora |
+| Sound Recorder | `org.gnome.SoundRecorder` | system | fedora |
+| Text Editor | `org.gnome.TextEditor` | system | fedora |
+| Weather | `org.gnome.Weather` | system | fedora |
+| Iotas | `org.gnome.World.Iotas` | system | flathub |
+| Disk Usage Analyzer | `org.gnome.baobab` | system | fedora |
+| Clocks | `org.gnome.clocks` | system | fedora |
+| Fonts | `org.gnome.font-viewer` | system | fedora |
+| Inkscape | `org.inkscape.Inkscape` | system | flathub |
+| Krita | `org.kde.krita` | system | flathub |
+| LibreOffice | `org.libreoffice.LibreOffice` | system | fedora |
+| pgAdmin 4 | `org.pgadmin.pgadmin4` | system | flathub |
+| Satty | `org.satty.Satty` | user | satty-origin |
+| Cider | `sh.cider.Cider` | user | flathub |
+
+User overrides exist for VS Code, Cider, Chrome, Zoom and global settings. Chrome and Zoom are absent from the installed Flatpak list.
+
+## Proposed clean install
+
+Use [Martin's flake](../../Projects/martin-dotfiles/nix/flake.nix) and [Linux modules](../../Projects/martin-dotfiles/nix/modules/linux/) for the host/base/desktop split. The migration spec linked by his Nix README is ignored and absent locally. Use the NixOS 26.11 release branch, lock nixpkgs, and explicitly select a maintained LTS kernel. Check 6.18 availability in the locked revision. Generate gardenpc's own hardware config. Use NixOS for system provisioning and keep Stow for existing user dotfiles.
+
+| Install for the trial | Selection |
+| --- | --- |
+| Hardware and session | AMD firmware and Mesa, NetworkManager, Bluetooth, PipeWire/WirePlumber, Swayward, Noctalia Shell, Noctalia Greeter via greetd, Foot, Luciole as the proposed file manager, Xwayland Satellite, GTK and wlr portals. Retain Sway as a diagnostic fallback. Pin Swayward and Noctalia separately if required by availability. |
+| Desktop commands | brightnessctl, playerctl, grim, slurp, wl-clipboard, wlr-randr, xdg-terminal-exec, libnotify, Font Awesome and configured fonts. Prefer native Satty once the screenshot helper works with it. |
+| Work | Native Google Chrome Stable with unfree permission, Meet/Chat/Drive/Teams PWAs, native VS Code (`pkgs.vscode`), rclone with FUSE for the three mounts. Use a fresh Stable profile and migrate supported data via sync/export from Beta. |
+| CLI and development | Git/Git LFS, zsh, Stow, tmux, Neovim, Python, Node, rsync, ripgrep, fd, fzf, SQLite, uv, GCC/C++ and Make. Restore Codex and Rex. Enable rootless Podman via `virtualisation.podman.enable = true`, as in [Martin’s base module](../../Projects/martin-dotfiles/nix/modules/linux/base.nix). Use per-project container definitions where needed. |
+| Diagnostics | lm-sensors, smartmontools, the sensor logger, and Vulkan diagnostics. |
+| Music and gaming | Install native Cider (`pkgs.cider-2`) and enable Steam with `programs.steam.enable = true`. Verify Steam Input and 32-bit graphics support. Migrate selected Cider settings and Steam library or save data from the Fedora installations. |
+| Office and ChatGPT | Install ONLYOFFICE Desktop Editors (`pkgs.onlyoffice-desktopeditors`) and ChatGPT Desktop (`pkgs.chatgpt`) from Nixpkgs 26.11. Use ONLYOFFICE for local office documents and use the Nix-installed ChatGPT launcher. |
+
+The Flatpak inventory documents the Fedora source system. Use a native NixOS install with Podman directly, and omit Flatpak, Toolbox, Distrobox and their startup or updater units. Defer the Fedora/GNOME bundle, Flatpak managers, extra monitoring tools, creative apps, and secondary media apps until a workflow calls for one. LibreOffice, pgAdmin, PostgreSQL 17, and the ChatGPT Distrobox stay in the source inventory only. Preserve any needed ChatGPT container data before retiring its launcher and updater. Use the shared npm manifest for pi, the mu/Museum tools, and language servers. Restore additional mise tools when their workflows are confirmed. Verify native package availability for any additional apps.
+
+Use a pinned [Luciole upstream Nix flake](https://github.com/noctalia-dev/luciole/blob/main/flake.nix) if the locked stable package set lacks it. Point Super+F and the directory default at Luciole. Port the two [image clipboard actions](../nautilus/README.md) to Luciole custom scripts and retain ImageMagick and wl-clipboard. Keep the existing portal routing for the initial trial. Use standalone Nautilus/GVfs as the fallback if the file-manager checks fail.
+
+Preserve the Wi-Fi power-save setting used for calls, Europe/London, the existing login and numeric UID, and the display and input configuration. Start with zram and review the Fedora overrides after baseline testing. Those overrides specify zstd, logical size equal to RAM, a half-RAM resident cap, swap priority 100 and custom VM sysctls. [Fedora host settings](../fedora/etc/)
+
+## Setup and cutover
+
+### 1. Prepare while Fedora is running
+
+- Record the existing login and numeric UID with `id`. Record the active monitor modes and refresh, audio devices, enabled user units, container recipes, and any needed volume ownership. Capture a display failure log if the problem recurs before cutover.
+- Back up to storage separate from the internal NVMe. Include home and project checkouts, untracked dotfiles and user units, SSH and rclone configuration, Chrome bookmarks and profile exports, VS Code settings and extensions, Steam saves and library data, Cider settings, agent state, and the sensor database. Exclude the contents of mounted cloud directories. Retain app data selectively and use fresh native app profiles. PostgreSQL and pgAdmin are outside the restore plan. Keep any old database files you want as an offline archive before the wipe.
+- Open representative files from the backup and test restoring a small sample. Keep the backup disconnected during disk partitioning. Prepare and boot a NixOS 26.11 USB in UEFI mode. Confirm network access and identify the target NVMe by model, capacity, and serial with `lsblk -d -o NAME,SIZE,MODEL,SERIAL,TRAN`.
+- Use the checked-in [gardenpc flake](../nix/flake.nix) as the starting point. Run `nix flake lock` from `nix/` on a machine with Nix and retain the generated lockfile before installation. Define the normal user with the recorded UID and `wheel` access, NetworkManager, systemd-boot, AMD graphics, the LTS kernel, and the selected desktop and app modules. Set `system.stateVersion = "26.11"` for this fresh install. Enable flakes. Keep the config accessible from the live USB environment and replace the hardware placeholder after mounting the target filesystems. The placeholder blocks system builds until it is replaced. Resolve package availability and licensing before wiping where possible.
+
+### 2. Replace Fedora on the internal NVMe
+
+This step erases Fedora and all data on the internal disk. Check the NVMe identifier and the verified external backup before changing the partition table. Use the [NixOS manual installation guide](https://nixos.org/manual/nixos/stable/#sec-installation-manual) for partitioning and formatting.
+
+1. Create a GPT layout with a 2 GiB FAT32 EFI system partition and Btrfs for the remaining space. The EFI size is a gardenpc choice to leave room for several boot generations. Use Martin’s four subvolumes: `@` for root, `@home` for home, `@nix` for the Nix store, and `@log` for system logs. Use zram for swap. The original guide is absent locally, so the commands below follow his checked-in mount layout. [Martin’s hardware configuration](../../Projects/martin-dotfiles/nix/hosts/linuxpc/hardware-configuration.nix)
+
+   From the UEFI live USB, identify the disk and verify that its partitions are unmounted. The example uses the observed internal drive name. Set `target_disk` to the confirmed NVMe name from the live environment. Run each block in the same Bash shell.
+
+   ```bash
+   lsblk -o NAME,PATH,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
+   test -d /sys/firmware/efi/efivars
+   target_disk=/dev/nvme0n1
+   lsblk -o PATH,SIZE,MODEL,SERIAL,MOUNTPOINTS "$target_disk"
+   ```
+
+   After confirming the disk and the backup, create and format the new partitions. Stop if any command fails or the listed partition paths differ.
+
+   ```bash
+   sudo parted --script --align optimal "$target_disk" \
+     mklabel gpt \
+     mkpart ESP fat32 1MiB 2049MiB \
+     set 1 esp on \
+     mkpart NixOS btrfs 2049MiB 100%
+   sudo partprobe "$target_disk"
+   sudo udevadm settle
+   esp_partition="${target_disk}p1"
+   btrfs_partition="${target_disk}p2"
+   lsblk -o PATH,SIZE,PARTLABEL,PARTTYPE "$target_disk"
+   sudo mkfs.fat -F 32 -n NIXOS_EFI "$esp_partition"
+   sudo mkfs.btrfs -f -L nixos "$btrfs_partition"
+   ```
+
+   Create the subvolumes and mount the installed layout. Start with `compress=zstd:1` on the Btrfs filesystem. Apply that option consistently in the generated NixOS mount configuration.
+
+   ```bash
+   sudo mount -o subvolid=5 "$btrfs_partition" /mnt
+   sudo btrfs subvolume create /mnt/@
+   sudo btrfs subvolume create /mnt/@home
+   sudo btrfs subvolume create /mnt/@nix
+   sudo btrfs subvolume create /mnt/@log
+   sudo umount /mnt
+
+   sudo mount -o subvol=@,compress=zstd:1 "$btrfs_partition" /mnt
+   sudo mkdir -p /mnt/{home,nix,var/log,boot}
+   sudo mount -o subvol=@home,compress=zstd:1 "$btrfs_partition" /mnt/home
+   sudo mount -o subvol=@nix,compress=zstd:1 "$btrfs_partition" /mnt/nix
+   sudo mount -o subvol=@log,compress=zstd:1 "$btrfs_partition" /mnt/var/log
+   sudo mount -o umask=0077 "$esp_partition" /mnt/boot
+   findmnt -R /mnt
+   ```
+2. Generate the hardware configuration from those mounts. Copy the contents of the checkout’s `nix/` directory into `/mnt/etc/nixos` and replace its placeholder with the generated module at the path imported by the `gardenpc` configuration. Check all five mount entries against `findmnt -R /mnt` and their device UUIDs against `lsblk -f`. Confirm that systemd-boot uses `/boot` as its EFI mount point. Keep the generated hardware module in the flake source. If that source is a Git checkout, stage new Nix files so Nix can see them.
+3. Install the locked host and set the normal user's password before rebooting. The commands assume the existing login is `hadijatrojer`.
+
+   ```sh
+   sudo nixos-generate-config --root /mnt
+   # Merge the prepared flake with the generated hardware module before installing.
+   sudo nixos-install --flake /mnt/etc/nixos#gardenpc
+   sudo nixos-enter --root /mnt -c 'passwd hadijatrojer'
+   ```
+
+4. Reboot, remove the installer USB, and check that the internal disk boots. At Noctalia Greeter, verify the GB keyboard layout and that both Swayward and Sway appear. Log in to Swayward. Keep a virtual console available for recovery and verify networking and the kernel with `uname -r`. If the greeter fails, inspect `sudo journalctl -b -u greetd` from the console. Keep this bootable NixOS generation before changing desktop or kernel configuration.
+
+### 3. Set up the desktop and restore data
+
+1. Restore the dotfiles checkout to `~/dotfiles` and copy selected state from the backup. Preview the modules with `stow -nv -t "$HOME" sway swayward foot noctalia zsh nvim tmux` from the repo root. Resolve collisions, then repeat with `stow -v`. Review the user units individually before enabling them. Leave the PostgreSQL Quadlet, Toolbox service, Flatpak timer, and legacy ChatGPT launcher out of the new setup.
+2. Use package paths or an explicit systemd user PATH for Noctalia, rclone warmup, sensor logging and agent services. Check the Satty launcher. Port the Cider watchdog only if the native app needs it. Regenerate Rex and Museum units if enabled. Run `systemctl --user daemon-reload` after installing units and verify the intended timers and sockets. Restore the rclone config privately and test all three mounts.
+3. Set Luciole as the directory default and bind Super+F to it. Restore the image clipboard actions as Luciole scripts. Start Swayward with Noctalia and verify session environment and portal activation.
+4. Sign into Chrome Stable with a fresh profile and recreate the work PWAs. Restore native VS Code settings and extensions. Run `make npm-sync` from the checkout to install the [user-wide npm tools](../npm/globals.txt) into `~/.local`, then run `make npm-check`. Use `make npm-update` for later updates. NixOS supplies Node.js and Codex. Test rootless Podman separately with `podman run --rm docker.io/library/alpine:latest true`. Restore Cider settings and Steam library or saves selectively. Sign into ChatGPT and open representative files in ONLYOFFICE.
+
+### 4. Validate and recover
+
+- Check both HDMI outputs with the existing cables and refresh rates. Exercise display sleep/wake, suspend/resume, display mode changes, and a real Meet call with video and screen sharing. Record kernel, Mesa, and firmware versions. Keep `journalctl -k -b` excerpts around any AMDGPU timeouts. Compare a newer kernel on the same locked userspace if the LTS result warrants it.
+- Verify Luciole previews, all cloud mounts, image clipboard actions, Chrome and VS Code file dialogs, audio, screenshots, sensor writes, Cider playback and media keys, and a Steam game with a controller.
+- For later changes, run `sudo nixos-rebuild build --flake /etc/nixos#gardenpc` before applying. Use `sudo nixos-rebuild boot --flake /etc/nixos#gardenpc` for kernel changes and select the previous generation from systemd-boot if needed. Keep the installer USB and external backup for recovery. If no generation boots, boot the USB, remount root and EFI, repair the flake or reinstall from the backup copy.

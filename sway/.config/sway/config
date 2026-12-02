@@ -2,9 +2,9 @@ include ~/.config/sway/theme.conf
 
 set $mod Mod4
 set $term foot
-set $file_manager nautilus --new-window
+set $file_manager ~/.config/sway/scripts/file-manager
 set $shell_ipc noctalia msg
-set $browser ~/.local/bin/chrome-launch
+set $browser google-chrome
 set $quit ~/.config/sway/scripts/session-quit
 set $media ~/.config/sway/scripts/media-control
 

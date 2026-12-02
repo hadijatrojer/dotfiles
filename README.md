@@ -47,9 +47,7 @@ stow -nv btop foot pi scripts skills sway swayward zsh
 stow -nv containers nautilus noctalia systemd
 ```
 
-`vscode/` is kept for reference only and is not stowed: Flatpak VS Code reads
-`~/.var/app/com.visualstudio.code/config/Code/User/settings.json`, and
-`podman-host` is referenced directly by its dotfiles path.
+The vscode directory contains portable editor settings for native VS Code.
 
 ## Setup Order
 

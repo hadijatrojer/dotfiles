@@ -1,0 +1,11 @@
+# User-wide npm tools installed into ~/.local.
+@earendil-works/pi-coding-agent
+@mu-crew/mu
+@mu-crew/mule
+@mu-crew/murmur
+@mu-crew/museum
+@mu-crew/muzzle
+bash-language-server
+typescript
+typescript-language-server
+vscode-langservers-extracted

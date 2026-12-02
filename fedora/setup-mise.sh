@@ -36,15 +36,8 @@ mise use --global \
 mise set --global NPM_CONFIG_PREFIX="$HOME/.local"
 export NPM_CONFIG_PREFIX="$HOME/.local"
 
-# Global npm tools: agent tooling and LSP servers for nvim.
-mise exec -- npm install -g \
-  @earendil-works/pi-coding-agent \
-  @mu-crew/mu \
-  @mu-crew/murmur \
-  bash-language-server \
-  typescript \
-  typescript-language-server \
-  vscode-langservers-extracted
+# Install the same user-wide tools as on NixOS.
+mise exec -- python3 "$(dirname "${BASH_SOURCE[0]}")/../npm/sync.py"
 
 # The pi extension shims embed the install path; refresh them after a move.
 mise exec -- mu link pi

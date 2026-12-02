@@ -1,0 +1,37 @@
+{
+  description = "NixOS configuration for gardenpc";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # Compositors / lockscreen (follow host nixpkgs so glibc/Mesa match /run/opengl-driver)
+    swayward = {
+      url = "github:swayward-wm/swayward/a93614a59f0e980e64d4a6d0d75f93a35cbb107a";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    swaywardlock = {
+      url = "github:swayward-wm/swaywardlock/8516168c546f48c0901d6469f48e080b1468a3b4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { nixpkgs, ... }@inputs: {
+    nixosConfigurations.gardenpc = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./modules/cli.nix
+        ./modules/fonts.nix
+        ./modules/linux/base.nix
+        ./modules/linux/desktop.nix
+        ./modules/linux/gaming.nix
+        ./hosts/gardenpc
+      ];
+    };
+  };
+}

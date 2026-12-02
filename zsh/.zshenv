@@ -19,6 +19,8 @@ if [ -d "$HOME/.local/share/mise/shims" ]; then
   esac
 fi
 
+export NPM_CONFIG_PREFIX="${NPM_CONFIG_PREFIX:-$HOME/.local}"
+
 # Locally installed binaries (npm -g prefix, cargo, pipx, mise itself).
 if [ -d "$HOME/.local/bin" ]; then
   case ":$PATH:" in

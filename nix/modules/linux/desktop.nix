@@ -1,0 +1,142 @@
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  swaywardPkg = inputs.swayward.packages.${system}.default;
+  swaywardlockPkg = inputs.swaywardlock.packages.${system}.default;
+  sessionData = "${config.services.displayManager.sessionData.desktops}/share";
+  greeter = config.services.displayManager.noctalia-greeter;
+  # NixOS systemd.user.services resets PATH to a minimal store-only path unless
+  # overridden; scripts under sway/ need ~/.local/bin + system sw.
+  userPath = lib.mkForce "%h/.local/bin:/run/wrappers/bin:/run/current-system/sw/bin";
+in
+{
+  # Catppuccin Mocha 16-color Linux VT palette + HiDPI Terminus font for the virtual consoles.
+  console = {
+    earlySetup = true;
+    font = "${pkgs.terminus_font}/share/consolefonts/ter-v32n.psf.gz";
+    packages = [ pkgs.terminus_font ];
+    colors = [
+      "1e1e2e"
+      "f38ba8"
+      "2e6f40"
+      "f9e2af"
+      "89b4fa"
+      "cba6f7"
+      "94e2d5"
+      "bac2de"
+      "585b70"
+      "f38ba8"
+      "a6e3a1"
+      "f9e2af"
+      "89b4fa"
+      "cba6f7"
+      "94e2d5"
+      "cdd6f4"
+    ];
+  };
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings.keyboard.layout = "gb";
+  };
+
+  # Let the greeter discover sessions registered by NixOS display-manager modules.
+  services.greetd.settings.default_session.command = lib.concatStringsSep " " [
+    "${pkgs.coreutils}/bin/env"
+    "XDG_DATA_DIRS=${sessionData}"
+    (lib.getExe' greeter.package "noctalia-greeter-session")
+    (lib.escapeShellArgs greeter.extraArgs)
+  ];
+
+  security.pam.services.noctalia = { };
+
+  # Both compositors + both lock screens from Day 1.
+  programs.sway.enable = true;
+  services.displayManager.sessionPackages = [ swaywardPkg ];
+
+  security.pam.services.swaylock = { };
+  security.pam.services.swaywardlock = { };
+
+  # Audio & desktop portals
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+    config = {
+      common.default = [ "gtk" ];
+      sway = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+      };
+      swayward = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+      };
+    };
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+  };
+
+  # Linux-only fonts (shared Nerd Fonts live in modules/fonts.nix).
+  fonts.packages = with pkgs; [
+    font-awesome
+    inter
+    noto-fonts-color-emoji
+  ];
+
+  environment.systemPackages = with pkgs; [
+    # Compositor / session stack
+    swaywardPkg
+    swaywardlockPkg
+    swaylock
+    inputs.luciole.packages.${system}.default
+    noctalia
+    foot
+    google-chrome
+    cider-2
+    vscode
+    onlyoffice-desktopeditors
+    chatgpt
+    satty
+    wl-clipboard
+    grim
+    slurp
+    brightnessctl
+    playerctl
+    jq
+    xwayland-satellite
+    libnotify
+    wlr-randr
+    xdg-terminal-exec
+    xdg-user-dirs
+  ];
+
+  systemd.user.targets.sway-session.wants = [ "noctalia.service" ];
+  systemd.user.services.noctalia = {
+    description = "Noctalia Desktop Shell";
+    partOf = [ "sway-session.target" ];
+    environment.PATH = userPath;
+    serviceConfig = {
+      ExecStart = "${pkgs.noctalia}/bin/noctalia";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+  };
+}
