@@ -72,7 +72,7 @@ Use [Martin's flake](../../Projects/martin-dotfiles/nix/flake.nix) and [Linux mo
 | Work | Native Google Chrome Stable with unfree permission, Meet/Chat/Drive/Teams PWAs, native VS Code (`pkgs.vscode`), rclone with FUSE for the three mounts. Use a fresh Stable profile and migrate supported data via sync/export from Beta. |
 | CLI and development | Git/Git LFS, zsh, Stow, tmux, Neovim, Python, Node, rsync, ripgrep, fd, fzf, SQLite, uv, GCC/C++ and Make. Restore Codex and Rex. Enable rootless Podman via `virtualisation.podman.enable = true`, as in [Martin’s base module](../../Projects/martin-dotfiles/nix/modules/linux/base.nix). Use per-project container definitions where needed. |
 | Diagnostics | lm-sensors, smartmontools, the sensor logger, and Vulkan diagnostics. |
-| Music and gaming | Install native Cider (`pkgs.cider-2`) and enable Steam with `programs.steam.enable = true`. Verify Steam Input and 32-bit graphics support. Migrate selected Cider settings and Steam library or save data from the Fedora installations. |
+| Music and gaming | Install native Cider (`pkgs.cider-2`) and enable Steam with `programs.steam.enable = true`. Verify Steam Input and 32-bit graphics support. Use a fresh Cider profile and migrate selected Steam library or save data from Fedora. |
 | Office and ChatGPT | Install ONLYOFFICE Desktop Editors (`pkgs.onlyoffice-desktopeditors`) and ChatGPT Desktop (`pkgs.chatgpt`) from Nixpkgs 26.11. Use ONLYOFFICE for local office documents and use the Nix-installed ChatGPT launcher. |
 
 The Flatpak inventory documents the Fedora source system. Use a native NixOS install with Podman directly, and omit Flatpak, Toolbox, Distrobox and their startup or updater units. Defer the Fedora/GNOME bundle, Flatpak managers, extra monitoring tools, creative apps, and secondary media apps until a workflow calls for one. LibreOffice, pgAdmin, PostgreSQL 17, and the ChatGPT Distrobox stay in the source inventory only. Preserve any needed ChatGPT container data before retiring its launcher and updater. Use the shared npm manifest for pi, the mu/Museum tools, and language servers. Restore additional mise tools when their workflows are confirmed. Verify native package availability for any additional apps.
@@ -152,14 +152,45 @@ This step erases Fedora and all data on the internal disk. Check the NVMe identi
 
 4. Reboot, remove the installer USB, and check that the internal disk boots. At Noctalia Greeter, verify the GB keyboard layout and that both Swayward and Sway appear. Log in to Swayward. Keep a virtual console available for recovery and verify networking and the kernel with `uname -r`. If the greeter fails, inspect `sudo journalctl -b -u greetd` from the console. Keep this bootable NixOS generation before changing desktop or kernel configuration.
 
-### 3. Set up the desktop and restore data
+### 3. Restore into a clean home
+
+Use the Fedora backup as a source for selected files. Keep its directory tree on the external disk and copy into the new NixOS home in small batches. Martin hit a `sway-session.target` conflict and moved session ownership to the NixOS Sway module, with extra services added declaratively. Here, a restored user unit of the same name can take precedence over the NixOS unit. [Martin’s target fix](https://github.com/martintrojer/dotfiles/commit/323c71a4265f7d41f98bc6ae6b83a325cfed224c)
+
+| Restore selectively | Leave in the backup |
+| --- | --- |
+| Projects, documents, media, SSH and rclone configuration, selected agent and sensor data | Fedora `/etc`, `/var`, package state, and a wholesale home or dot-config restore |
+| Selected app exports and settings, Steam saves and library data, browser bookmarks | Flatpak app trees and overrides, stale Chrome PWA launchers, the Distrobox ChatGPT desktop entry, and old MIME defaults |
+| A fresh dotfiles checkout and reviewed local edits | Restored Stow symlinks, old `~/.local/bin` wrappers, mise shims and tool directories, old npm globals, LuaRocks, and container storage |
+| Reviewed service definitions for cloud mounts, the sensor logger, and any retained agents | All old systemd unit directories, masks, drop-ins, and enablement links, including `~/.config/systemd/user` and `~/.local/share/systemd/user`. Also leave out `~/.config/environment.d`, old portal overrides, and `~/.config/containers/systemd`. Keep Fedora’s `gamemode.ini` and any Muzzle probe units in the backup. |
+
+The Fedora backup contains the old `sway-session.target` and `noctalia.service`, plus enablement links that point into `/var/home` or at Fedora’s `/usr/lib/systemd/user/podman.socket`. Recreate desired units and enablement on NixOS. Let NixOS supply the session target, Noctalia, and portal units. Skip the repo’s entire Fedora `systemd` Stow module. For retained units, review executable paths, timers, dependencies, and ownership before copying or porting individual files.
+
+Regenerate Rex’s socket and service together if enabling Rex. Fedora used `/var/home/hadijatrojer`, while this NixOS install uses `/home/hadijatrojer`. Check socket paths and enablement links as well as `ExecStart`. Regenerate the Museum timer and service with the current npm location and NixOS PATH. Review local fonts separately. Foot’s Geist Mono is already declared by NixOS.
+
+Before logging in with the restored configuration, run these checks from a TTY as the normal user. A home-directory fragment or drop-in for a NixOS-owned unit is a restore conflict. Move it back outside the active home tree, reload the manager, and repeat the checks.
+
+```sh
+systemctl --user daemon-reload
+systemctl --user show -p FragmentPath -p DropInPaths \
+  sway-session.target noctalia.service xdg-desktop-portal.service \
+  xdg-desktop-portal-wlr.service podman.socket
+systemctl --user list-unit-files --state=enabled,masked
+systemctl --user --failed
+type -a node npm code google-chrome noctalia podman
+```
+
+After login, check `systemctl --user status sway-session.target noctalia.service` and exercise a file picker and screen share to activate the portals. Verify that the expected NixOS binaries are first for the packaged apps.
+
+### 4. Set up the desktop and restore data
 
 1. Restore the dotfiles checkout to `~/dotfiles` and copy selected state from the backup. Preview the modules with `stow -nv -t "$HOME" sway swayward foot noctalia zsh nvim tmux` from the repo root. Resolve collisions, then repeat with `stow -v`. Review the user units individually before enabling them. Leave the PostgreSQL Quadlet, Toolbox service, Flatpak timer, and legacy ChatGPT launcher out of the new setup.
-2. Use package paths or an explicit systemd user PATH for Noctalia, rclone warmup, sensor logging and agent services. Check the Satty launcher. Port the Cider watchdog only if the native app needs it. Regenerate Rex and Museum units if enabled. Run `systemctl --user daemon-reload` after installing units and verify the intended timers and sockets. Restore the rclone config privately and test all three mounts.
+2. Use package paths or an explicit systemd user PATH for Noctalia, rclone warmup, sensor logging and agent services. Check the Satty launcher. Run `systemctl --user daemon-reload` after installing units and verify the intended timers and sockets. Restore the rclone config privately and test all three mounts.
 3. Set Luciole as the directory default and bind Super+F to it. Restore the image clipboard actions as Luciole scripts. Start Swayward with Noctalia and verify session environment and portal activation.
-4. Sign into Chrome Stable with a fresh profile and recreate the work PWAs. Restore native VS Code settings and extensions. Run `make npm-sync` from the checkout to install the [user-wide npm tools](../npm/globals.txt) into `~/.local`, then run `make npm-check`. Use `make npm-update` for later updates. NixOS supplies Node.js and Codex. Test rootless Podman separately with `podman run --rm docker.io/library/alpine:latest true`. Restore Cider settings and Steam library or saves selectively. Sign into ChatGPT and open representative files in ONLYOFFICE.
+4. Sign into Chrome Stable with a fresh profile and recreate the work PWAs. Restore native VS Code settings and extensions. Run `make npm-sync` from the checkout to install the [user-wide npm tools](../npm/globals.txt) into `~/.local`, then run `make npm-check`. Use `make npm-update` for later updates. NixOS supplies Node.js and Codex. Test rootless Podman separately with `podman run --rm docker.io/library/alpine:latest true`. Start native Cider with a fresh profile and sign in. Leave `~/.config/sh.cider.genten` and the Flatpak OTA state in the backup. On Martin’s host, restoring that state made native Cider fail with “Failed to construct 'URL': Invalid URL.” Check that any Cider launcher runs `cider-2` and leave the Flatpak watchdog disabled. Restore Steam library or save data selectively, then test regular Steam in Swayward. Sign into ChatGPT and open representative files in ONLYOFFICE.
 
-### 4. Validate and recover
+Keep Swayward, Swaywardlock, and Luciole following the host flake’s `nixpkgs` when updating inputs. Martin saw GLIBC/Mesa mismatches when Swayward and Swaywardlock used a different nixpkgs revision from the host graphics stack. Use PATH-resolved Bash for future Make recipes that require Bash.
+
+### 5. Validate and recover
 
 - Check both HDMI outputs with the existing cables and refresh rates. Exercise display sleep/wake, suspend/resume, display mode changes, and a real Meet call with video and screen sharing. Record kernel, Mesa, and firmware versions. Keep `journalctl -k -b` excerpts around any AMDGPU timeouts. Compare a newer kernel on the same locked userspace if the LTS result warrants it.
 - Verify Luciole previews, all cloud mounts, image clipboard actions, Chrome and VS Code file dialogs, audio, screenshots, sensor writes, Cider playback and media keys, and a Steam game with a controller.
