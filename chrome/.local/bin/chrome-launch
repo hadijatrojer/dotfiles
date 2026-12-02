@@ -14,4 +14,9 @@ if [[ -r $flags_file ]]; then
   done <"$flags_file"
 fi
 
-exec /usr/bin/google-chrome-stable "${flags[@]}" "$@"
+chrome=/usr/bin/google-chrome-stable
+if [[ ! -x $chrome ]]; then
+  chrome=/usr/bin/google-chrome-beta
+fi
+
+exec "$chrome" "${flags[@]}" "$@"

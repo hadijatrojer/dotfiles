@@ -182,14 +182,14 @@ window-rule {
 
 // Google Meet pop-outs float and stick...
 window-rule {
-    match app-id="google-chrome" title="^Meet .+$"
+    match app-id="^google-chrome(-beta)?$" title="^Meet .+$"
     open-floating true
     sway-for-window-command "sticky enable"
 }
 
 // ...but the main Meet tab stays tiled. Keep this after the rule above.
 window-rule {
-    match app-id="google-chrome" title="^Meet .+ - Google Chrome$"
+    match app-id="^google-chrome(-beta)?$" title="^Meet .+ - Google Chrome$"
     open-floating false
     sway-for-window-command "sticky disable"
 }

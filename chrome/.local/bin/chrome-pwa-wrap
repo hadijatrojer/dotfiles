@@ -7,7 +7,7 @@ set -euo pipefail
 
 apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 wrapper="$HOME/.local/bin/chrome-launch"
-chrome_bin='(/usr/lib/opt/google/chrome/google-chrome|/opt/google/chrome/google-chrome|/usr/bin/google-chrome-stable|/usr/bin/google-chrome)'
+chrome_bin='(/usr/lib/opt/google/chrome/google-chrome|/opt/google/chrome/google-chrome|/usr/lib/opt/google/chrome-beta/google-chrome-beta|/opt/google/chrome-beta/google-chrome-beta|/usr/bin/google-chrome-stable|/usr/bin/google-chrome-beta|/usr/bin/google-chrome)'
 
 shopt -s nullglob
 for file in "$apps_dir"/chrome-*.desktop; do
