@@ -8,3 +8,6 @@ skills/.agents/.skill-lock.json
 # Generated sensor-analysis report artifacts
 scripts/sensor-analysis-artifact.json
 scripts/sensor-analysis-report.html
+
+# Local editor log
+/nvim.log

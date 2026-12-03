@@ -14,7 +14,7 @@ actions=(
 selection="$(printf '%s\n' "${actions[@]}" | noctalia dmenu -p "Desktop actions")" || exit 0
 case "$selection" in
 "Open terminal") exec foot ;;
-"Open files") exec nautilus --new-window ;;
+"Open files") exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/scripts/file-manager" ;;
 "Open browser") exec google-chrome ;;
 "Find a window") exec noctalia msg panel-open launcher "/win " ;;
 "Clipboard history") exec noctalia msg panel-open clipboard ;;

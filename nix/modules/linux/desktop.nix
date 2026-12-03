@@ -85,11 +85,13 @@ in
       };
       swayward = {
         default = [ "gtk" ];
-        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+        # Swayward provides the Mutter interfaces used by GNOME screen capture.
+        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
       };
     };
     extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
     ];
   };
@@ -101,7 +103,13 @@ in
     noto-fonts-color-emoji
   ];
 
+  environment.sessionVariables = {
+    XCURSOR_THEME = "Adwaita";
+    XCURSOR_SIZE = "24";
+  };
+
   environment.systemPackages = with pkgs; [
+    adwaita-icon-theme
     # Compositor / session stack
     swaywardPkg
     swaywardlockPkg

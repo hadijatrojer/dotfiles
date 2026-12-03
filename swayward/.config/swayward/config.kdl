@@ -8,6 +8,11 @@
 // corners, so the window-rule radius below applies cleanly.
 prefer-no-csd
 
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+}
+
 // ─── Outputs ────────────────────────────────────────────────────────────────
 
 output "HDMI-A-1" {
