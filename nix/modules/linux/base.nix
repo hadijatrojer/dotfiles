@@ -44,6 +44,8 @@
     };
   };
 
+  services.tailscale.enable = true;
+
   # Shell, per-repo dev shells & daemonless rootless containers (for ephemeral
   # `podman run --rm` distro package builds/tests, or repo-scoped distrobox).
   programs.zsh.enable = true;
@@ -84,6 +86,15 @@
     wifi.powersave = false;
   };
   networking.firewall.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
 
   services.resolved = {
     enable = true;

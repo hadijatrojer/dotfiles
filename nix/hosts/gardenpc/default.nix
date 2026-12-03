@@ -9,15 +9,15 @@
 
   # Merged with hardware-configuration.nix's subvol=@* options.
   fileSystems."/".options = [
-    "compress=zstd:1"
+    "compress-force=zstd:1"
     "noatime"
   ];
   fileSystems."/nix".options = [
-    "compress=zstd:1"
+    "compress-force=zstd:1"
     "noatime"
   ];
   fileSystems."/var/log".options = [
-    "compress=zstd:1"
+    "compress-force=zstd:1"
     "noatime"
   ];
   fileSystems."/home".options = [

@@ -144,7 +144,11 @@ in
   };
   systemd.user.services.cider-watchdog = {
     description = "Stop runaway Cider while the desktop is locked";
-    path = [ pkgs.coreutils pkgs.systemd pkgs.glibc.bin ];
+    path = [
+      pkgs.coreutils
+      pkgs.systemd
+      pkgs.glibc.bin
+    ];
     unitConfig.ConditionFileIsExecutable = "%h/dotfiles/scripts/cider-watchdog";
     serviceConfig = {
       Type = "oneshot";

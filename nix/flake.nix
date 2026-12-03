@@ -18,20 +18,36 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
-  outputs = { nixpkgs, ... }@inputs: {
-    nixosConfigurations.gardenpc = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./modules/cli.nix
-        ./modules/fonts.nix
-        ./modules/linux/base.nix
-        ./modules/linux/desktop.nix
-        ./modules/linux/gaming.nix
-        ./hosts/gardenpc
-      ];
+    # Personal CLI flakes
+    debrief = {
+      url = "github:martintrojer/debrief";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mdroots = {
+      url = "github:martintrojer/mdroots";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    ramble = {
+      url = "github:martintrojer/ramble";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
+  outputs =
+    { nixpkgs, ... }@inputs:
+    {
+      nixosConfigurations.gardenpc = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./modules/cli.nix
+          ./modules/fonts.nix
+          ./modules/linux/base.nix
+          ./modules/linux/desktop.nix
+          ./modules/linux/gaming.nix
+          ./hosts/gardenpc
+        ];
+      };
+    };
 }
