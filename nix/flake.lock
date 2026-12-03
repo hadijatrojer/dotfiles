@@ -104,7 +104,8 @@
         "nixpkgs": "nixpkgs",
         "ramble": "ramble",
         "swayward": "swayward",
-        "swaywardlock": "swaywardlock"
+        "swaywardlock": "swaywardlock",
+        "vtmux": "vtmux"
       }
     },
     "swayward": {
@@ -146,6 +147,26 @@
         "owner": "swayward-wm",
         "repo": "swaywardlock",
         "rev": "8516168c546f48c0901d6469f48e080b1468a3b4",
+        "type": "github"
+      }
+    },
+    "vtmux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796208867,
+        "narHash": "sha256-5yHlw7W4xRcFDTVlAvaiac7CMKDEwE11TEAB9jJ8Cx8=",
+        "owner": "martintrojer",
+        "repo": "vtmux",
+        "rev": "436f95fee35f37be0f796f6ab9fe88c51617bf26",
+        "type": "github"
+      },
+      "original": {
+        "owner": "martintrojer",
+        "repo": "vtmux",
         "type": "github"
       }
     }

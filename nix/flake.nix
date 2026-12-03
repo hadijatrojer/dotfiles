@@ -20,6 +20,10 @@
     };
 
     # Personal CLI flakes
+    vtmux = {
+      url = "github:martintrojer/vtmux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     debrief = {
       url = "github:martintrojer/debrief";
       inputs.nixpkgs.follows = "nixpkgs";
