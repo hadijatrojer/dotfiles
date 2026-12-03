@@ -24,12 +24,15 @@ screensaver_active() {
 }
 
 cider_pids() {
-  local proc cmdline
+  local proc exe
   for proc in /proc/[0-9]*; do
-    [[ -r "${proc}/cmdline" ]] || continue
-    cmdline="$(tr '\0' ' ' < "${proc}/cmdline" 2>/dev/null || true)"
-    [[ "${cmdline}" == /app/cider/Cider* ]] || continue
-    printf '%s\n' "${proc##*/}"
+    [[ -O "${proc}" ]] || continue
+    exe="$(readlink "${proc}/exe" 2>/dev/null)" || continue
+    case "${exe}" in
+      /app/cider/Cider | /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+        printf '%s\n' "${proc##*/}"
+        ;;
+    esac
   done
 }
 
@@ -38,7 +41,7 @@ total_ticks() {
   local -a fields
   while IFS= read -r pid; do
     [[ -r "/proc/${pid}/stat" ]] || continue
-    stat="$(<"/proc/${pid}/stat")"
+    stat="$(cat "/proc/${pid}/stat" 2>/dev/null)" || continue
     stat="${stat#*) }"
     read -r -a fields <<< "${stat}"
     ticks=$((ticks + fields[11] + fields[12]))
@@ -85,8 +88,20 @@ if ((hits < required_hits)); then
   exit 0
 fi
 
-if screensaver_active && cider_pids | grep -q .; then
-  log "stopping runaway Cider instance"
-  flatpak kill sh.cider.Cider
+if screensaver_active; then
+  mapfile -t pids < <(cider_pids)
+  for pid in "${pids[@]}"; do
+    exe="$(readlink "/proc/${pid}/exe" 2>/dev/null)" || continue
+    case "${exe}" in
+      /app/cider/Cider)
+        log "stopping runaway Cider Flatpak"
+        flatpak kill sh.cider.Cider || true
+        ;;
+      /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+        log "stopping runaway Cider process ${pid}"
+        kill -TERM "${pid}" 2>/dev/null || true
+        ;;
+    esac
+  done
 fi
 reset_hits

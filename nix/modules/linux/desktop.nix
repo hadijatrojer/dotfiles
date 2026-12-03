@@ -110,6 +110,7 @@ in
     noctalia
     foot
     google-chrome
+    (zoom-us.override { wlrXdgDesktopPortalSupport = true; })
     cider-2
     vscode
     onlyoffice-desktopeditors
@@ -128,7 +129,28 @@ in
     xdg-user-dirs
   ];
 
-  systemd.user.targets.sway-session.wants = [ "noctalia.service" ];
+  systemd.user.targets.sway-session.wants = [
+    "noctalia.service"
+    "cider-watchdog.timer"
+  ];
+  systemd.user.timers.cider-watchdog = {
+    description = "Check for runaway Cider processes";
+    partOf = [ "sway-session.target" ];
+    timerConfig = {
+      OnActiveSec = "3min";
+      OnUnitActiveSec = "2min";
+      AccuracySec = "15s";
+    };
+  };
+  systemd.user.services.cider-watchdog = {
+    description = "Stop runaway Cider while the desktop is locked";
+    path = [ pkgs.coreutils pkgs.systemd pkgs.glibc.bin ];
+    unitConfig.ConditionFileIsExecutable = "%h/dotfiles/scripts/cider-watchdog";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.bash}/bin/bash %h/dotfiles/scripts/cider-watchdog";
+    };
+  };
   systemd.user.services.noctalia = {
     description = "Noctalia Desktop Shell";
     partOf = [ "sway-session.target" ];
