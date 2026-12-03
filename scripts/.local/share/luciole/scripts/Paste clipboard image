@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Luciole runs custom scripts in the pane's current local directory.
+destination="$PWD"
+
+if [[ ! -d "$destination" || ! -w "$destination" ]]; then
+  notify-send -a Luciole "Paste clipboard image" \
+    "The current folder is not writable."
+  exit 2
+fi
+
+clipboard_types="$(wl-paste --list-types)"
+if grep -qx image/png <<<"$clipboard_types"; then
+  mime="image/png"
+else
+  mime="$(awk '/^image\// { print; exit }' <<<"$clipboard_types")"
+fi
+if [[ -z "$mime" ]]; then
+  notify-send -a Luciole "Paste clipboard image" \
+    "The clipboard does not contain an image."
+  exit 1
+fi
+
+stamp="$(date +%Y-%m-%d_%H-%M-%S)"
+output="$destination/clipboard-image-$stamp.png"
+counter=1
+while [[ -e "$output" ]]; do
+  output="$destination/clipboard-image-$stamp-$counter.png"
+  ((counter += 1))
+done
+
+temporary="$(mktemp --tmpdir="$destination" .clipboard-image.XXXXXX.png)"
+trap 'rm -f -- "$temporary"' EXIT
+
+if [[ "$mime" == "image/png" ]]; then
+  wl-paste --type image/png >"$temporary"
+else
+  wl-paste --type "$mime" | magick - png:- >"$temporary"
+fi
+
+mv -- "$temporary" "$output"
+trap - EXIT
+notify-send -a Luciole "Clipboard image saved" "$(basename -- "$output")"

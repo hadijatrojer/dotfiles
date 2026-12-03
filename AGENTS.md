@@ -22,8 +22,6 @@ files that end up under `$HOME`, usually inside nested hidden paths such as
   `btop/.config/btop/btop.conf`, `btop/.config/btop/themes/`
 - User services:
   `systemd/.config/systemd/user/*.service`, `*.timer`, and `*.target.wants/`
-- Containers:
-  `containers/.config/containers/systemd/postgres.container`
 - Bootstrap and helpers:
   `fedora/setup-*.sh`, package-list helpers in `fedora/`, and scripts in `scripts/`
   (`rclone-mount.sh`)

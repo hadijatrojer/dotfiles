@@ -9,7 +9,7 @@ Inventory from 2026-12-02. The proposed install starts with the existing work an
 - **Host additions** — binutils, brightnessctl, Distrobox, Font Awesome, Foot, GCC/C++, Git, Git LFS, Chrome, grim, lm-sensors, make, Noctalia, playerctl, rclone, slurp, smartmontools, Steam controller udev rules, Stow, Sway/Swayward, tmux, wlr-randr, wlr portal, xdg-terminal-exec, Xwayland Satellite and zsh. Deployment metadata includes both the current and previous installs.
 - **Local tools** — mise has bat, btop, eza, fastfetch, fd, fzf, gcloud, gdu, gh, debrief, mdroots, ramble, zk, glow, jj, just, lazygit, marp-cli, Neovim, Node, Prettier, ripgrep, ShellCheck, shfmt, SQLite, Taplo, tokei, Tree-sitter, uv, Yazi and zoxide. Local binaries and npm globals include Codex, Rex, mu, mule, murmur, museum, muzzle, Ruff, ty, bash-language-server, TypeScript, typescript-language-server and VS Code language servers. The repo has pi extensions. Confirm pi's install source if it is still used.
 - **Apps outside Flatpak** — ChatGPT desktop launcher invokes a Distrobox named `chatgpt`. Chrome PWAs include Meet, Chat, Drive, Teams and YouTube. The AppImages directory contains no binaries.
-- **Services and state** — On-disk enabled links for GDrive and both Dropbox mounts, GDrive warmup, Flatpak updates, Cider watchdog, sensor logger, `dev` Toolbox start, Podman and Rex sockets, and Museum timer. Noctalia is wired to the Sway session target. PostgreSQL 17 Quadlet and the rootless `pg_data` volume exist, alongside three anonymous volumes. Live status and container recipes remain to be checked. [User units](../systemd/.config/systemd/user/) · [PostgreSQL Quadlet](../containers/.config/containers/systemd/postgres.container)
+- **Services and state** — On-disk enabled links for GDrive and both Dropbox mounts, GDrive warmup, Flatpak updates, Cider watchdog, sensor logger, `dev` Toolbox start, Podman and Rex sockets, and Museum timer. Noctalia is wired to the Sway session target. Fedora had a PostgreSQL 17 Quadlet and a rootless `pg_data` volume, alongside three anonymous volumes. [User units](../systemd/.config/systemd/user/)
 
 ### Installed Flatpaks
 
@@ -151,7 +151,7 @@ Steam updates the client separately from the launcher. For Zoom, verify audio, v
 
 This step erases Fedora and all data on the internal disk. Check the NVMe identifier and access to the verified Bubba backup before changing the partition table. Use the [NixOS manual installation guide](https://nixos.org/manual/nixos/stable/#sec-installation-manual) for partitioning and formatting.
 
-1. Create a GPT layout with a 2 GiB FAT32 EFI system partition and Btrfs for the remaining space. The EFI size is a gardenpc choice to leave room for several boot generations. Use Martin’s four subvolumes: `@` for root, `@home` for home, `@nix` for the Nix store, and `@log` for system logs. Use zram for swap. The original guide is absent locally, so the commands below follow his checked-in mount layout. [Martin’s hardware configuration](../../Projects/martin-dotfiles/nix/hosts/linuxpc/hardware-configuration.nix)
+1. Create a GPT layout with a 1 GiB FAT32 EFI system partition (`NIXOS_EFI`) and Btrfs for the remaining space, matching the installed gardenpc layout. Use Martin’s four subvolumes: `@` for root, `@home` for home, `@nix` for the Nix store, and `@log` for system logs. Use zram for swap. The original guide is absent locally, so the commands below follow his checked-in mount layout. [Martin’s hardware configuration](../../Projects/martin-dotfiles/nix/hosts/linuxpc/hardware-configuration.nix)
 
    From the UEFI live USB, identify the disk and verify that its partitions are unmounted. The example uses the observed internal drive name. Set `target_disk` to the confirmed NVMe name from the live environment. Run each block in the same Bash shell.
 
@@ -167,9 +167,9 @@ This step erases Fedora and all data on the internal disk. Check the NVMe identi
    ```bash
    sudo parted --script --align optimal "$target_disk" \
      mklabel gpt \
-     mkpart ESP fat32 1MiB 2049MiB \
+     mkpart ESP fat32 1MiB 1025MiB \
      set 1 esp on \
-     mkpart NixOS btrfs 2049MiB 100%
+     mkpart NixOS btrfs 1025MiB 100%
    sudo partprobe "$target_disk"
    sudo udevadm settle
    esp_partition="${target_disk}p1"
@@ -179,7 +179,7 @@ This step erases Fedora and all data on the internal disk. Check the NVMe identi
    sudo mkfs.btrfs -f -L nixos "$btrfs_partition"
    ```
 
-   Create the subvolumes and mount the installed layout. Start with `compress=zstd:1` on the Btrfs filesystem. Apply that option consistently in the generated NixOS mount configuration.
+   Create the subvolumes and mount the installed layout. The checked-in host config uses `noatime` on all four mounts, requests `compress-force=zstd:1` on `/`, `/nix`, and `/var/log`, and requests `compress=zstd:1` on `/home`. Btrfs can report a shared compression option across subvolume mounts.
 
    ```bash
    sudo mount -o subvolid=5 "$btrfs_partition" /mnt
@@ -242,7 +242,7 @@ After login, check `systemctl --user status sway-session.target noctalia.service
 
 1. Restore the dotfiles checkout to `~/dotfiles` and copy selected state from the backup. Preview the modules with `stow -nv -t "$HOME" sway swayward foot noctalia zsh nvim tmux` from the repo root. Resolve collisions, then repeat with `stow -v`. Review the user units individually before enabling them. Leave the PostgreSQL Quadlet, Toolbox service, Flatpak timer, and legacy ChatGPT launcher out of the new setup.
 2. Use package paths or an explicit systemd user PATH for Noctalia, rclone warmup, sensor logging and agent services. Check the Satty launcher. Run `systemctl --user daemon-reload` after installing units and verify the intended timers and sockets. Restore the rclone config privately, then enable and test both Dropbox mounts. Retain `gdrive.service`, `rclone-warm-gdrive.service`, and `rclone-warm-gdrive.timer` as reviewed unit definitions. Leave the GDrive mount and warmup timer disabled at cutover, with no restored enablement links. Fedora logged `invalid_grant`. After GDrive access is fixed, test `rclone lsd GDrive:`, then enable the mount and warmup timer. Regenerate Rex and Museum, retain the sensor timer, and enable the Podman socket only when a tool needs its API.
-3. Set Luciole as the directory default and bind Super+F to it. Restore the image clipboard actions as Luciole scripts. Start Swayward with Noctalia and verify session environment and portal activation.
+3. Bind Super+F to the shared file-manager launcher and set the directory default with `xdg-mime default dev.noctalia.luciole.desktop inode/directory`. Stow `scripts` to install the two Luciole image clipboard actions. Use **Scripts → Copy image contents** on a selected image, or **Scripts → Paste clipboard image** on the folder background. Start Swayward with Noctalia and verify session environment and portal activation.
 4. Sign into Chrome Stable with a fresh profile and recreate the work PWAs. Restore native VS Code settings and extensions. Run `make npm-sync` from the checkout to install the [user-wide npm tools](../npm/globals.txt) into `~/.local`, then run `make npm-check`. Use `make npm-update` for later updates. NixOS supplies Node.js and Codex. Test rootless Podman separately with `podman run --rm docker.io/library/alpine:latest true`. Start native Cider with a fresh profile and sign in. Leave `~/.config/sh.cider.genten` and the Flatpak OTA state in the backup. On Martin’s host, restoring that state made native Cider fail with “Failed to construct 'URL': Invalid URL.” Check that any Cider launcher runs `cider-2` and verify the NixOS Cider watchdog timer is waiting after login. Sign into Steam, reinstall a test game, and test it in Swayward. The backup omitted all Steam data. Sign into ChatGPT and open representative files in ONLYOFFICE.
 
 Keep Swayward, Swaywardlock, and Luciole following the host flake’s `nixpkgs` when updating inputs. Martin saw GLIBC/Mesa mismatches when Swayward and Swaywardlock used a different nixpkgs revision from the host graphics stack. Use PATH-resolved Bash for future Make recipes that require Bash.
@@ -251,4 +251,10 @@ Keep Swayward, Swaywardlock, and Luciole following the host flake’s `nixpkgs` 
 
 - Check both HDMI outputs with the existing cables and refresh rates. Exercise display sleep/wake, suspend/resume, display mode changes, and a real Meet call with video and screen sharing. Record kernel, Mesa, and firmware versions. Keep `journalctl -k -b` excerpts around any AMDGPU timeouts. If the timeouts recur, compare against Linux 6.18 LTS on the same locked userspace, provided that kernel is available in the locked revision.
 - Verify Luciole previews, both Dropbox mounts, image clipboard actions, Chrome and VS Code file dialogs, audio, and the Satty screenshot shortcut (capture, annotate, save, and copy). Verify sensor writes, Cider playback and media keys, and a Steam game with a controller. Test Zoom audio, camera, and screen sharing. Use the Zoom Web App in Chrome if the desktop client has trouble.
-- For later changes, run `sudo nixos-rebuild build --flake /etc/nixos#gardenpc` before applying. Use `sudo nixos-rebuild boot --flake /etc/nixos#gardenpc` for kernel changes and select the previous generation from systemd-boot if needed. Keep the installer USB and access to the Bubba backup for recovery. If no generation boots, boot the USB, remount root and EFI, repair the flake or reinstall from the backup copy.
+- For later changes, build from the maintained checkout with `nix build --no-link "$HOME/dotfiles/nix#nixosConfigurations.gardenpc.config.system.build.toplevel"`, then apply with `nh os switch "$HOME/dotfiles/nix"`. For a boot-only change, run `sudo nixos-rebuild boot --flake "$HOME/dotfiles/nix#gardenpc"`. `/etc/nixos` is the installer copy, not the maintained flake. To roll back, select the previous generation from systemd-boot. Keep the installer USB and access to the Bubba backup for recovery. If no generation boots, boot the USB, remount root and EFI, repair the flake or reinstall from the backup copy.
+
+### Post-cutover decisions
+
+- The PostgreSQL Quadlet, container, image, and live `pg_data` volume were removed from gardenpc. The private SQL recovery dump is kept outside the checkout under `~/.local/state/postgres-retired-*/`. Keep Podman for other workloads.
+- Leave the rclone Google Drive mount and warmup units disabled until reauthorization. Both Dropbox mounts are independent of Google Drive.
+- Recreate the Chrome web apps from Chrome when ready. Do not restore the Fedora launchers that call `/var/home/hadijatrojer/.local/bin/chrome-launch`.

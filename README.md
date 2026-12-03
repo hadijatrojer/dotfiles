@@ -13,7 +13,7 @@ GNU Stow-based Linux dotfiles with a Sway + Noctalia desktop stack.
 - Helper scripts:
   `scripts`
 - Fedora-only user assets:
-  `containers`, `nautilus`, `noctalia`, `systemd`
+  `nautilus`, `noctalia`, `systemd`
 
 Most top-level directories are Stow packages. The main exception is `fedora/`,
 which contains bootstrap scripts and package-list helpers rather than a Stow
@@ -38,13 +38,13 @@ The helper applies:
 - Common packages:
   `btop`, `foot`, `pi`, `scripts`, `skills`, `sway`, `swayward`, `zsh`
 - Fedora-only packages when running on Fedora:
-  `containers`, `nautilus`, `noctalia`, `systemd`
+  `nautilus`, `noctalia`, `systemd`
 
 If you prefer raw GNU Stow commands:
 
 ```bash
 stow -nv btop foot pi scripts skills sway swayward zsh
-stow -nv containers nautilus noctalia systemd
+stow -nv nautilus noctalia systemd
 ```
 
 The vscode directory contains portable editor settings for native VS Code.

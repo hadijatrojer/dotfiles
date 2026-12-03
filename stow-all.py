@@ -41,7 +41,6 @@ COMMON_PACKAGES = [
 ]
 
 FEDORA_PACKAGES = [
-    Package("containers", REPO_ROOT),
     Package("nautilus", REPO_ROOT),
     Package("noctalia", REPO_ROOT, no_folding=True),
     Package("systemd", REPO_ROOT),

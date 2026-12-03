@@ -98,7 +98,6 @@ That keeps package choices in one place while allowing different installers:
 These packages are stowed only on Fedora:
 
 - `chrome`
-- `containers`
 - `noctalia`
 - `systemd`
 
@@ -107,5 +106,5 @@ From the repo root, `./stow-all.py --apply` handles that automatically.
 If you need the raw command:
 
 ```bash
-stow -t ~ containers noctalia systemd
+stow -t ~ noctalia systemd
 ```

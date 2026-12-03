@@ -100,5 +100,4 @@ These paths are present in the repo but are not current palette sources:
 - `vscode/settings.json`
 - `fedora/setup-*.sh`
 - `scripts/rclone-mount.sh`
-- `containers/.config/containers/systemd/postgres.container`
 - `systemd/.config/systemd/user/*`

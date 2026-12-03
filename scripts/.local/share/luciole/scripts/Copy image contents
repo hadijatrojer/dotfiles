@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (($# != 1)) || [[ ! -f "$1" ]]; then
+  notify-send -a Luciole "Copy image contents" "Select exactly one image."
+  exit 2
+fi
+
+# Export a single PNG for browsers and other applications.
+format=$(magick identify -quiet -ping -format '%m' "$1[0]" 2>/dev/null) || {
+  notify-send -a Luciole "Copy image contents" "The selected file is not a readable image."
+  exit 2
+}
+if [[ "$format" == PNG ]]; then
+  wl-copy --type image/png <"$1"
+else
+  magick "$1[0]" png:- | wl-copy --type image/png
+fi
+notify-send -a Luciole "Image copied" "Ready to paste as PNG."
