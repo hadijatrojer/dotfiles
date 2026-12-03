@@ -61,10 +61,6 @@ ZSH_PLUGINS = [
     ),
 ]
 
-CHATGPT_BOX = "chatgpt"
-CHATGPT_DESKTOP = Path.home() / ".local/share/applications/chatgpt-chatgpt.desktop"
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Check, apply, or update the dotfiles relevant to this host."
@@ -211,50 +207,6 @@ def run_system_update(verbose: bool) -> int:
     return subprocess.run(command, cwd=REPO_ROOT, check=False).returncode
 
 
-def check_chatgpt() -> int:
-    if platform.system().lower() != "linux" or not is_fedora():
-        return 0
-
-    if not Path("/usr/bin/rpm-ostree").exists():
-        return 0
-
-    print("\n[chatgpt]")
-    errors: list[str] = []
-
-    box = subprocess.run(
-        ["podman", "container", "exists", CHATGPT_BOX],
-        check=False,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    if box.returncode:
-        errors.append(f"distrobox container is missing: {CHATGPT_BOX}")
-
-    if not CHATGPT_DESKTOP.is_file():
-        errors.append(f"exported desktop launcher is missing: {CHATGPT_DESKTOP}")
-
-    package = None
-    if not box.returncode:
-        package = subprocess.run(
-            ["distrobox", "enter", CHATGPT_BOX, "--", "rpm", "-q", "chatgpt"],
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-        )
-    if package is None or package.returncode:
-        errors.append("chatgpt package is not installed in its distrobox")
-
-    if errors:
-        for error in errors:
-            print(f"ERROR: {error}", file=sys.stderr)
-        print("\nCreate or repair it with:\n\n  chatgpt-update", file=sys.stderr)
-        return len(errors)
-
-    print(f"OK: {package.stdout.strip()} in distrobox {CHATGPT_BOX}")
-    return 0
-
-
 def main() -> int:
     args = parse_args()
     apply = args.apply or args.update
@@ -271,7 +223,6 @@ def main() -> int:
         failures += run_stow(package, target, apply, args.verbose)
 
     failures += run_zsh_plugins(target, apply, args.verbose)
-    failures += check_chatgpt()
 
     if not failures and args.update:
         failures += run_system_update(args.verbose)
