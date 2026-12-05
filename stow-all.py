@@ -9,7 +9,6 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parent
 
 
@@ -59,6 +58,7 @@ ZSH_PLUGINS = [
         "0.8.0",
     ),
 ]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(

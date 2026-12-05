@@ -14,7 +14,6 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-
 TILED_PRESETS = [25, 50, 75]
 
 # x, y, width, height as fractions of the current workspace rectangle.
@@ -89,10 +88,7 @@ def cycle_floating(workspace: dict[str, Any]) -> None:
     width = int(rect["width"] * width_factor)
     height = int(rect["height"] * height_factor)
 
-    swaymsg(
-        f"resize set {width} px {height} px, "
-        f"move absolute position {x} px {y} px"
-    )
+    swaymsg(f"resize set {width} px {height} px, move absolute position {x} px {y} px")
 
 
 def cycle_tiled() -> None:

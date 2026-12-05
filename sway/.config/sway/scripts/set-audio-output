@@ -5,7 +5,6 @@ import subprocess
 import sys
 import time
 
-
 SINKS = {
     "smsl": "SMSL USB AUDIO",
     "echo": "Echo-4D0",
@@ -82,7 +81,10 @@ def disconnect_bluetooth_device(device: str) -> None:
 
 
 def set_bluetooth_output_profile(device: str) -> None:
-    run(["pactl", "set-card-profile", bluetooth_card_name(device), "a2dp-sink"], check=False)
+    run(
+        ["pactl", "set-card-profile", bluetooth_card_name(device), "a2dp-sink"],
+        check=False,
+    )
 
 
 def connect_echo() -> str | None:

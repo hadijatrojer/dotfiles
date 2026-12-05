@@ -29,9 +29,9 @@ cider_pids() {
     [[ -O "${proc}" ]] || continue
     exe="$(readlink "${proc}/exe" 2>/dev/null)" || continue
     case "${exe}" in
-      /app/cider/Cider | /nix/store/*-cider-2-*/usr/lib/cider/Cider)
-        printf '%s\n' "${proc##*/}"
-        ;;
+    /app/cider/Cider | /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+      printf '%s\n' "${proc##*/}"
+      ;;
     esac
   done
 }
@@ -43,7 +43,7 @@ total_ticks() {
     [[ -r "/proc/${pid}/stat" ]] || continue
     stat="$(cat "/proc/${pid}/stat" 2>/dev/null)" || continue
     stat="${stat#*) }"
-    read -r -a fields <<< "${stat}"
+    read -r -a fields <<<"${stat}"
     ticks=$((ticks + fields[11] + fields[12]))
   done < <(cider_pids)
   printf '%s\n' "${ticks}"
@@ -78,10 +78,10 @@ fi
 
 mkdir -p "${state_dir}"
 hits=0
-[[ -r "${hits_file}" ]] && read -r hits < "${hits_file}"
+[[ -r "${hits_file}" ]] && read -r hits <"${hits_file}"
 [[ "${hits}" =~ ^[0-9]+$ ]] || hits=0
 hits=$((hits + 1))
-printf '%s\n' "${hits}" > "${hits_file}"
+printf '%s\n' "${hits}" >"${hits_file}"
 log "Cider used ${cpu_percent}% CPU while idle (hit ${hits}/${required_hits})"
 
 if ((hits < required_hits)); then
@@ -93,14 +93,14 @@ if screensaver_active; then
   for pid in "${pids[@]}"; do
     exe="$(readlink "/proc/${pid}/exe" 2>/dev/null)" || continue
     case "${exe}" in
-      /app/cider/Cider)
-        log "stopping runaway Cider Flatpak"
-        flatpak kill sh.cider.Cider || true
-        ;;
-      /nix/store/*-cider-2-*/usr/lib/cider/Cider)
-        log "stopping runaway Cider process ${pid}"
-        kill -TERM "${pid}" 2>/dev/null || true
-        ;;
+    /app/cider/Cider)
+      log "stopping runaway Cider Flatpak"
+      flatpak kill sh.cider.Cider || true
+      ;;
+    /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+      log "stopping runaway Cider process ${pid}"
+      kill -TERM "${pid}" 2>/dev/null || true
+      ;;
     esac
   done
 fi

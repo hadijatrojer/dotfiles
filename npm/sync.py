@@ -24,7 +24,9 @@ def main() -> int:
     ]
     installed_root = prefix / "lib" / "node_modules"
     missing = [
-        name for name in packages if not (installed_root / name / "package.json").is_file()
+        name
+        for name in packages
+        if not (installed_root / name / "package.json").is_file()
     ]
 
     if args.check:

@@ -17,7 +17,7 @@ remove_stale_chrome_lock() {
   [[ "${lock_pid}" =~ ^[0-9]+$ ]] || return 0
 
   if [[ -r "/proc/${lock_pid}/cmdline" ]]; then
-    process_cmdline="$(tr '\0' ' ' < "/proc/${lock_pid}/cmdline")"
+    process_cmdline="$(tr '\0' ' ' <"/proc/${lock_pid}/cmdline")"
     [[ "${process_cmdline}" == *chrome* ]] && return 0
   fi
 

@@ -54,8 +54,16 @@ The vscode directory contains portable editor settings for native VS Code.
 The root flake provides this repo's language servers, formatters, and validation
 tools. Enter with `nix develop`, or run `direnv allow` once in this checkout to
 load them automatically in shells that have the direnv hook. Start Neovim from
-that environment so it inherits the tools. Run a single check with
-`nix develop --command make npm-check`.
+that environment so it inherits the tools.
+
+- `make`, `make all`, or `make check-all` runs tests, lint, and formatting checks.
+- `make test` runs the Luciole clipboard tests. `make lint` checks Python, Bash,
+  and Zsh.
+- `make format-check` checks Python, shell, and Nix formatting. `make format`
+  applies the formatters to tracked files.
+- `make npm-check` checks the user-wide npm packages separately.
+
+Run any target from the dev shell or use `nix develop --command make all`.
 
 The system flake in `nix/` manages gardenpc on NixOS 26.11 stable. Codex,
 Jujutsu, Neovim, uv, and Yazi use its separate `nixpkgs-unstable` input. Update
