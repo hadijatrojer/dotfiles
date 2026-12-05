@@ -1,5 +1,6 @@
 __pycache__/
 .codex
+/.direnv/
 zsh/.zsh/zz-local-env.zsh
 
 # agent skill manager lock (machine-local)

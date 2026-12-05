@@ -19,7 +19,7 @@ screen, tabline, tmux navigator, or custom keymap modules.
 Built-ins cover LSP, completion (`vim.lsp.completion`), commenting (`gc`),
 `K`, `grn`/`gra`/`gri`/`grt`, `gO`, `[d`/`]d`, `gx`.
 
-`nvim-pack-lock.json` pins plugin revisions; commit it after `:PackUpdate`.
+`nvim-pack-lock.json` pins local plugin revisions and is ignored by Git.
 
 ## LSP servers
 
@@ -27,8 +27,9 @@ Servers are enabled only if their binary is on `PATH`: `mdroots`, `lua-language-
 `bash-language-server`, `ty`, `ruff`, `rust-analyzer`,
 `typescript-language-server`, `gopls`.
 
-Parser installs need the `tree-sitter` CLI (`mise use -g tree-sitter@latest`)
-and a C compiler.
+For this checkout, start Neovim inside `nix develop` or after direnv loads the
+root flake. Other projects can supply their own servers. Parser installs need the
+`tree-sitter` CLI from the host and a C compiler from the dotfiles dev shell.
 
 ## Keys
 

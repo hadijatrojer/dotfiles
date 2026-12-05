@@ -51,19 +51,6 @@ in
       sqlite
       uv
 
-      # Formatters, linters & Nix hygiene
-      prettier
-      shellcheck
-      shfmt
-      taplo
-      nixfmt
-      statix
-      deadnix
-      lua-language-server
-      ruff
-      ty
-      typos-lsp
-
       # Media, cloud & hardware diagnostics
       imagemagick
       rclone

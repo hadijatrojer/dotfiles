@@ -5,7 +5,3 @@
 @mu-crew/murmur
 @mu-crew/museum
 @mu-crew/muzzle
-bash-language-server
-typescript
-typescript-language-server
-vscode-langservers-extracted

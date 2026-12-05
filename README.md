@@ -49,6 +49,19 @@ stow -nv nautilus noctalia systemd
 
 The vscode directory contains portable editor settings for native VS Code.
 
+## Development tools
+
+The root flake provides this repo's language servers, formatters, and validation
+tools. Enter with `nix develop`, or run `direnv allow` once in this checkout to
+load them automatically in shells that have the direnv hook. Start Neovim from
+that environment so it inherits the tools. Run a single check with
+`nix develop --command make npm-check`.
+
+The system flake in `nix/` manages gardenpc on NixOS 26.11 stable.
+Other projects can declare their own language servers and tool versions in
+their dev shells. Agent commands listed in `npm/globals.txt` remain available
+through `~/.local/bin`.
+
 ## Setup Order
 
 Typical Fedora + Sway flow:
