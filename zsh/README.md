@@ -21,4 +21,3 @@ This package keeps the interactive shell config modular without depending on
   `~/.local/share/zsh-plugins/` or the legacy `~/.oh-my-zsh/custom/plugins/`
   path.
 - The prompt uses Catppuccin Latte colors to stay aligned with `THEME.md`.
-- Toolbox shells are detected and shown in the prompt.

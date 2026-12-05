@@ -141,18 +141,6 @@ window-rule {
     clip-to-geometry true
 }
 
-// GTK4/libadwaita apps always draw their own header bar, so sway marks them
-// `csd` when floating and draws no border. Force a pixel border instead; once a
-// window has one, floating toggles keep it.
-window-rule {
-    match app-id="^org\\.gnome\\.Nautilus$"
-    sway-for-window-command "border pixel 4"
-    // Floating clears the tiled state, and libadwaita then rounds its own
-    // corners at its own radius. Keep it tiled so it stays square and the
-    // clip-to-geometry radius above is the only rounding.
-    tiled-state true
-}
-
 // Floating windows: deeper shadow so they lift off the tiles below.
 window-rule {
     match is-floating=true

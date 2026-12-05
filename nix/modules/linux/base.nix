@@ -60,8 +60,7 @@
 
   services.tailscale.enable = true;
 
-  # Shell, per-repo dev shells & daemonless rootless containers (for ephemeral
-  # `podman run --rm` distro package builds/tests, or repo-scoped distrobox).
+  # Shell, per-repo dev shells and rootless containers.
   programs.zsh.enable = true;
   programs.direnv = {
     enable = true;

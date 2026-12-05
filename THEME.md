@@ -53,7 +53,7 @@ Core shared values used elsewhere:
 `zsh/.zsh/tools.zsh`
 
 - Shell startup is modular, but prompt colors are set from `zsh/.zsh/tools.zsh`.
-- The prompt uses Latte-aligned accent, error, and toolbox colors.
+- The prompt uses Latte-aligned accent and error colors.
 
 Noctalia-managed shell surfaces
 
@@ -91,13 +91,11 @@ The same color appears in different syntaxes depending on the target:
 - Btop: start `btop` and confirm the custom theme still loads as expected.
 - Noctalia: open the launcher, lock screen, or bar surfaces and verify they still
   fit the active palette.
-- Zsh: open a normal shell and a toolbox shell to confirm prompt styling.
+- Zsh: check the prompt inside and outside the repo dev shell.
 
 ## Non-Theme Files
 
 These paths are present in the repo but are not current palette sources:
 
 - `vscode/settings.json`
-- `fedora/setup-*.sh`
 - `scripts/rclone-mount.sh`
-- `systemd/.config/systemd/user/*`

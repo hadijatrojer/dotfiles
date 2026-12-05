@@ -8,10 +8,6 @@ if [[ -z "$TMUX" ]] && ! infocmp "$TERM" >/dev/null 2>&1; then
   export TERM=xterm-256color
 fi
 
-if [[ -f /run/.toolboxenv ]]; then
-  export TERM=xterm-256color
-fi
-
 export CLICOLOR=1
 export EDITOR=nvim
 export VISUAL=nvim

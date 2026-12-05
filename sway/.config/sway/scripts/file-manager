@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if command -v luciole >/dev/null; then
-  exec luciole
-fi
-
-exec nautilus --new-window
+exec luciole

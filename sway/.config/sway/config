@@ -56,7 +56,6 @@ client.background       $base
 for_window [title="(?i)^picture([ -])in([ -])picture$"] floating enable, sticky enable, resize set 25 ppt 25 ppt, move position 75 ppt 75 ppt
 for_window [app_id="org.gnome.ColorProfileViewer"] border pixel 3
 for_window [app_id="org.gnome.DiskUtility"] border pixel 3
-for_window [app_id="org.gnome.Nautilus"] border pixel 3
 for_window [app_id="org.gnome.Papers-previewer"] border pixel 3
 for_window [app_id="org.gnome.Ptyxis"] border pixel 3
 for_window [app_id="org.gnome.Settings"] border pixel 3

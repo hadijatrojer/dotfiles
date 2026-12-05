@@ -41,18 +41,12 @@ fi
 geom="$(slurp)" || exit 0
 [[ -z "$geom" ]] && exit 0
 
-if command -v satty >/dev/null; then
-  satty_command=(satty)
-else
-  satty_command=(flatpak run org.satty.Satty)
-fi
-
 clamp_satty_window &
 
 {
   grim -g "$geom" -
   stop_freeze
-} | "${satty_command[@]}" \
+} | satty \
   --filename - \
   --output-filename "$target" \
   --early-exit \

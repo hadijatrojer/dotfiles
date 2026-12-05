@@ -29,7 +29,7 @@ cider_pids() {
     [[ -O "${proc}" ]] || continue
     exe="$(readlink "${proc}/exe" 2>/dev/null)" || continue
     case "${exe}" in
-    /app/cider/Cider | /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+    /nix/store/*-cider-2-*/lib/cider/Cider)
       printf '%s\n' "${proc##*/}"
       ;;
     esac
@@ -93,11 +93,7 @@ if screensaver_active; then
   for pid in "${pids[@]}"; do
     exe="$(readlink "/proc/${pid}/exe" 2>/dev/null)" || continue
     case "${exe}" in
-    /app/cider/Cider)
-      log "stopping runaway Cider Flatpak"
-      flatpak kill sh.cider.Cider || true
-      ;;
-    /nix/store/*-cider-2-*/usr/lib/cider/Cider)
+    /nix/store/*-cider-2-*/lib/cider/Cider)
       log "stopping runaway Cider process ${pid}"
       kill -TERM "${pid}" 2>/dev/null || true
       ;;
