@@ -21,9 +21,11 @@
               python3
               zsh
 
+              deadnix
               nixfmt
               shellcheck
               shfmt
+              statix
 
               bash-language-server
               lua-language-server

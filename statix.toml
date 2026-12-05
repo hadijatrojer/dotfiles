@@ -1,0 +1,2 @@
+# NixOS modules use dotted option paths to keep related settings together.
+disabled = ["repeated_keys"]
