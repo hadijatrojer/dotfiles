@@ -57,7 +57,9 @@ load them automatically in shells that have the direnv hook. Start Neovim from
 that environment so it inherits the tools. Run a single check with
 `nix develop --command make npm-check`.
 
-The system flake in `nix/` manages gardenpc on NixOS 26.11 stable.
+The system flake in `nix/` manages gardenpc on NixOS 26.11 stable. Codex,
+Jujutsu, Neovim, uv, and Yazi use its separate `nixpkgs-unstable` input. Update
+that pin independently with `nix flake update --flake ./nix nixpkgs-unstable`.
 Other projects can declare their own language servers and tool versions in
 their dev shells. Agent commands listed in `npm/globals.txt` remain available
 through `~/.local/bin`.

@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -9,16 +14,25 @@ let
     inputs.mdroots.packages.${system}.default
     inputs.ramble.packages.${system}.default
   ];
+
+  # Fast-moving CLI tools track unstable independently of the host.
+  unstablePackages = with pkgs-unstable; [
+    codex
+    jujutsu
+    neovim
+    uv
+    yazi
+  ];
 in
 {
   environment.systemPackages =
     personalPackages
+    ++ unstablePackages
     ++ (with pkgs; [
       # VCS & core
       git
       git-lfs
       gh
-      jujutsu
       lazygit
       gnumake
       just
@@ -27,7 +41,6 @@ in
       stow
 
       # Shell & editor utilities
-      neovim
       bat
       btop
       eza
@@ -39,17 +52,14 @@ in
       ripgrep
       tokei
       tree-sitter
-      yazi
       zk
       zoxide
 
-      # Runtimes & agents
-      codex
+      # Runtimes & utilities
       nodejs
       python3
       rsync
       sqlite
-      uv
 
       # Media, cloud & hardware diagnostics
       imagemagick
