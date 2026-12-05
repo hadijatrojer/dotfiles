@@ -33,11 +33,6 @@ in
       git
       git-lfs
       gh
-      lazygit
-      gnumake
-      just
-      gcc
-      binutils
       stow
 
       # Shell & editor utilities
@@ -48,11 +43,9 @@ in
       fd
       fzf
       gdu
-      glow
       ripgrep
       tokei
       tree-sitter
-      zk
       zoxide
 
       # Runtimes & utilities
