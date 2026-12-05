@@ -15,7 +15,10 @@
   hardware.bluetooth.enable = true;
   services.fwupd.enable = true;
 
-  # Storage hygiene (btrfs + SSD; /tmp is already disk-backed by default)
+  # Keep /tmp disk-backed for large builds and clear it on boot.
+  boot.tmp.cleanOnBoot = true;
+
+  # Storage hygiene (Btrfs + SSD)
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";
