@@ -21,6 +21,17 @@
     interval = "monthly";
   };
   services.fstrim.enable = true;
+  environment.systemPackages = [
+    (pkgs.writeShellApplication {
+      name = "root-drift";
+      runtimeInputs = with pkgs; [
+        btrfs-progs
+        rsync
+        util-linux
+      ];
+      text = builtins.readFile ../../scripts/root-drift.sh;
+    })
+  ];
   zramSwap = {
     enable = true;
     algorithm = "zstd";

@@ -179,7 +179,7 @@ This step erases Fedora and all data on the internal disk. Check the NVMe identi
    sudo mkfs.btrfs -f -L nixos "$btrfs_partition"
    ```
 
-   Create the subvolumes and mount the installed layout. The checked-in host config uses `noatime` on all four mounts, requests `compress-force=zstd:1` on `/`, `/nix`, and `/var/log`, and requests `compress=zstd:1` on `/home`. Btrfs can report a shared compression option across subvolume mounts.
+   Create the subvolumes and mount the installed layout. The checked-in host config uses `noatime` and `compress-force=zstd:1` on all four Btrfs mounts. Btrfs shares the compression setting across subvolumes of the same filesystem.
 
    ```bash
    sudo mount -o subvolid=5 "$btrfs_partition" /mnt
@@ -254,6 +254,8 @@ Keep Swayward, Swaywardlock, and Luciole following the host flake’s `nixpkgs` 
 - For later changes, build from the maintained checkout with `nix build --no-link "$HOME/dotfiles/nix#nixosConfigurations.gardenpc.config.system.build.toplevel"`, then apply with `nh os switch "$HOME/dotfiles/nix"`. For a boot-only change, run `sudo nixos-rebuild boot --flake "$HOME/dotfiles/nix#gardenpc"`. `/etc/nixos` is the installer copy, not the maintained flake. To roll back, select the previous generation from systemd-boot. Keep the installer USB and access to the Bubba backup for recovery. If no generation boots, boot the USB, remount root and EFI, repair the flake or reinstall from the backup copy.
 
 ### Post-cutover decisions
+
+- Run `sudo root-drift` to compare the live Btrfs root with the read-only baseline snapshot at `/.root-clean`. It reports changes without writing to either filesystem. Exit status 0 means clean, 1 means differences, and 2 means the audit could not run.
 
 - The PostgreSQL Quadlet, container, image, and live `pg_data` volume were removed from gardenpc. The private SQL recovery dump is kept outside the checkout under `~/.local/state/postgres-retired-*/`. Keep Podman for other workloads.
 - Leave the rclone Google Drive mount and warmup units disabled until reauthorization. Both Dropbox mounts are independent of Google Drive.

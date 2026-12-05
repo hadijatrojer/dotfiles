@@ -1,7 +1,9 @@
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-elif [[ -x "$HOME/.local/bin/mise" ]]; then
-  eval "$("$HOME/.local/bin/mise" activate zsh)"
+if [[ ! -f /etc/NIXOS ]]; then
+  if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+  elif [[ -x "$HOME/.local/bin/mise" ]]; then
+    eval "$("$HOME/.local/bin/mise" activate zsh)"
+  fi
 fi
 
 autoload -Uz colors && colors
@@ -34,7 +36,14 @@ if [[ -n "${SSH_CONNECTION:-}" ]]; then
   prompt_context="${prompt_context:+${prompt_context} }${prompt_muted_color}%m${prompt_reset}"
 fi
 
-RPROMPT="%(?..${prompt_error_color}x${prompt_reset})"
-if [[ -n "${prompt_context}" ]]; then
-  RPROMPT="%(?..${prompt_error_color}x${prompt_reset} )${prompt_context}"
-fi
+# Render after direnv's precmd hook so entering or leaving a shell updates it.
+_prompt_rprompt() {
+  local -a parts=()
+  (( $1 != 0 )) && parts+=("${prompt_error_color}x${prompt_reset}")
+  if [[ -n "${DIRENV_DIR:-}" || -n "${IN_NIX_SHELL:-}" ]]; then
+    parts+=("${prompt_dir_color}${prompt_reset}")
+  fi
+  [[ -n "$prompt_context" ]] && parts+=("$prompt_context")
+  printf '%s' "${(j: :)parts}"
+}
+RPROMPT='$(_prompt_rprompt $?)'

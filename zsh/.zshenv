@@ -12,12 +12,16 @@
 # so anything slow here is paid constantly. No `eval "$(mise activate)"`: that
 # is what .zshrc is for.
 
-if [ -d "$HOME/.local/share/mise/shims" ]; then
+_dotfiles_mise_shims="$HOME/.local/share/mise/shims"
+if [[ -f /etc/NIXOS ]]; then
+  path=("${(@)path:#$_dotfiles_mise_shims}")
+elif [[ -d "$_dotfiles_mise_shims" ]]; then
   case ":$PATH:" in
-    *":$HOME/.local/share/mise/shims:"*) ;;
-    *) export PATH="$HOME/.local/share/mise/shims:$PATH" ;;
+    *":$_dotfiles_mise_shims:"*) ;;
+    *) export PATH="$_dotfiles_mise_shims:$PATH" ;;
   esac
 fi
+unset _dotfiles_mise_shims
 
 export NPM_CONFIG_PREFIX="${NPM_CONFIG_PREFIX:-$HOME/.local}"
 

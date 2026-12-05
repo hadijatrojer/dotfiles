@@ -60,6 +60,8 @@ in
       statix
       deadnix
       lua-language-server
+      ruff
+      ty
       typos-lsp
 
       # Media, cloud & hardware diagnostics
