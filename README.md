@@ -6,8 +6,6 @@ Gardenpc's NixOS configuration and GNU Stow dotfiles for Swayward, Sway, and Noc
 
 - Shared shell and terminal packages:
   `btop`, `debrief`, `foot`, `nvim`, `ramble`, `vscode`, `zsh`
-- Agent tooling:
-  `pi` (pi coding-agent extensions), `skills` (portable agent skills)
 - Desktop behavior:
   `noctalia`, `sway`, `swayward`
 - Helper scripts:
@@ -64,15 +62,6 @@ The NixOS desktop module supplies the portals, session target, Noctalia service,
 and Cider watchdog. Gardenpc's Dropbox and sensor logger units are maintained
 locally under `~/.config/systemd/user/`. See [Noctalia settings](noctalia/README.md) and the
 [historical migration notes](docs/NIXOS-MIGRATION.md).
-
-## Agent Tooling
-
-- `pi` symlinks pi coding-agent extensions into `~/.pi/agent/extensions/`, where
-  pi auto-discovers them (with `/reload`). See [`pi/README.md`](pi/README.md).
-  Set `BRAVE_SEARCH_API_KEY` in the shell profile to enable the `brave_search`
-  tools.
-- `skills` symlinks portable agent skills into `~/.agents/skills/`, read
-  natively by pi and other Agent Skills-compatible agents.
 
 ## Notes
 
