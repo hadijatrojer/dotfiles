@@ -11,3 +11,5 @@ scripts/sensor-analysis-report.html
 
 # Local editor log
 /nvim.log
+
+/nvim/.config/nvim/nvim-pack-lock.json
