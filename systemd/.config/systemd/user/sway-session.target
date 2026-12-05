@@ -1,4 +1,0 @@
-[Unit]
-Description=Desktop Session Services
-Wants=graphical-session.target noctalia.service xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service
-After=graphical-session.target

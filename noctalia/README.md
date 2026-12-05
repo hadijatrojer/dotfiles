@@ -10,17 +10,10 @@ takes precedence over the stowed file. To track later GUI changes, run
 before copying the preferences into `dotfiles.toml`. Keep credentials and
 machine-specific runtime state out of Git.
 
-On an existing Fedora Atomic host, layer Noctalia first:
-
-```bash
-rpm-ostree install --idempotent noctalia
-```
-
-Preview `stow -nv noctalia sway swayward systemd nautilus`. If Stow reports
-existing local files, back them up and reconcile them before applying.
-Reboot into the new deployment and apply the dotfiles before starting a
-Noctalia session. Run `systemctl --user daemon-reload`, then log out and
-back in to start the shell with the compositor environment.
+Gardenpc's NixOS desktop module installs Noctalia and runs its user service
+under `sway-session.target`. Preview the user settings with
+`stow -nv --no-folding noctalia` before applying them. Reload preferences with
+`noctalia msg config-reload`.
 
 - Super+Space opens the launcher, Super+V opens clipboard history, and
   Ctrl+Alt+L locks the session.

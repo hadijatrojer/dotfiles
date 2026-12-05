@@ -1,6 +1,6 @@
 # Dotfiles
 
-GNU Stow-based Linux dotfiles with a Sway + Noctalia desktop stack.
+Gardenpc's NixOS configuration and GNU Stow dotfiles for Swayward, Sway, and Noctalia.
 
 ## Repository Shape
 
@@ -9,45 +9,24 @@ GNU Stow-based Linux dotfiles with a Sway + Noctalia desktop stack.
 - Agent tooling:
   `pi` (pi coding-agent extensions), `skills` (portable agent skills)
 - Desktop behavior:
-  `nautilus`, `noctalia`, `sway`, `swayward`
+  `noctalia`, `sway`, `swayward`
 - Helper scripts:
   `scripts`
-- Fedora-only user assets:
-  `nautilus`, `noctalia`, `systemd`
-
-Most top-level directories are Stow packages. The main exception is `fedora/`,
-which contains bootstrap scripts and package-list helpers rather than a Stow
-package of its own.
+- Host provisioning:
+  `nix`
 
 ## Stow
 
-Use `./stow-all.py` to preview or apply the packages relevant to the current
-system.
-
-Examples:
+Preview or apply the user dotfiles and pinned Zsh plugins:
 
 ```bash
 ./stow-all.py --check
 ./stow-all.py --apply
-./stow-all.py --update
-./stow-all.py --apply --target "$HOME/test-home"
 ```
 
-The helper applies:
-
-- Common packages:
-  `btop`, `foot`, `pi`, `scripts`, `skills`, `sway`, `swayward`, `zsh`
-- Fedora-only packages when running on Fedora:
-  `nautilus`, `noctalia`, `systemd`
-
-If you prefer raw GNU Stow commands:
-
-```bash
-stow -nv btop foot pi scripts skills sway swayward zsh
-stow -nv nautilus noctalia systemd
-```
-
-The vscode directory contains portable editor settings for native VS Code.
+The helper also accepts `--target` for a separate home directory. Stow `sway`
+and `swayward` together because both use the same scripts. The `vscode`
+directory contains portable editor settings for native VS Code.
 
 ## Development tools
 
@@ -74,44 +53,17 @@ Other projects can declare their own language servers and tool versions in
 their dev shells. Agent commands listed in `npm/globals.txt` remain available
 through `~/.local/bin`.
 
-## Setup Order
+## Gardenpc setup
 
-Typical Fedora + Sway flow:
+1. Apply the system flake with `nh os switch "$HOME/dotfiles/nix"`.
+2. Preview and apply the Stow packages. Set Luciole as the directory handler with
+   `xdg-mime default dev.noctalia.luciole.desktop inode/directory`.
+3. Run `nix develop --command make npm-sync` to install the user-wide agent tools.
 
-1. `fedora/setup-base.sh`
-2. `fedora/setup-sway.sh`
-3. `fedora/setup-mise.sh`
-4. `./stow-all.py --apply`
-5. `systemctl --user daemon-reload`
-
-For Fedora COSMIC Atomic, replace step 2 with
-`fedora/setup-cosmic.sh`. COSMIC supplies its own terminal, shell, portals,
-screenshot tool, and settings in the base image; the setup script adds only
-the small set of required host integrations.
-
-If you use a Fedora toolbox for development, also run `fedora/setup-toolbox.sh`
-inside the toolbox.
-
-The base host package set is intentionally small. Daily-driver desktop and
-session packages live in `fedora/sway-packages.sh` instead of being bundled
-into the base system bootstrap.
-
-Screen sharing depends on the user session bringing up `graphical-session.target`
-and the portal backends, which are wired through `systemd/.config/systemd/user/`.
-The session target starts `noctalia.service` on both Sway and Swayward.
-See [Noctalia setup and migration](noctalia/README.md).
-
-## User Services
-
-A few background user units run via `systemd/.config/systemd/user/` (timers
-wired into `timers.target.wants/`):
-
-- `sensor-logger.timer` (every 5 min) runs `scripts/sensor-logger.py` to log
-  hardware sensor readings (CPU/GPU/DDR/SSD temps, power, voltages) into a
-  SQLite DB at `~/.local/state/sensor-logger/sensors.db`. Old data is
-  progressively downsampled rather than dropped, and hot temperatures raise
-  tiered `notify-send` alerts (warning/critical/recovery); see
-  [`scripts/SENSOR-LOGGER.md`](scripts/SENSOR-LOGGER.md).
+The NixOS desktop module supplies the portals, session target, Noctalia service,
+and Cider watchdog. Gardenpc's Dropbox and sensor logger units are maintained
+locally under `~/.config/systemd/user/`. See [Noctalia settings](noctalia/README.md) and the
+[historical migration notes](docs/NIXOS-MIGRATION.md).
 
 ## Agent Tooling
 

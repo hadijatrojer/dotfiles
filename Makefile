@@ -10,7 +10,7 @@ SHELL_PATHS := '*.sh' .envrc scripts/cider-watchdog \
 	'sway/.config/sway/scripts/*' $(addprefix :!,$(PYTHON_SCRIPTS))
 ZSH_PATHS := '*.zsh' 'zsh/.zshrc' 'zsh/.zshenv'
 
-PYTHON_FILES = git ls-files -z -- '*.py' $(PYTHON_SCRIPTS) ':!nautilus/**'
+PYTHON_FILES = git ls-files -z -- '*.py' $(PYTHON_SCRIPTS)
 SHELL_FILES = git ls-files -z -- $(SHELL_PATHS)
 NIX_FILES = git ls-files -z -- '*.nix'
 
@@ -28,7 +28,7 @@ lint:
 	$(PYTHON_FILES) | xargs -0r ruff check --isolated --select E4,E7,E9,F,I
 	$(PYTHON_FILES) | xargs -0r ty check
 	$(SHELL_FILES) | xargs -0r -n 1 bash -n
-	$(SHELL_FILES) | xargs -0r shellcheck -s bash -x -P SCRIPTDIR -P fedora --severity=warning
+	$(SHELL_FILES) | xargs -0r shellcheck -s bash -x -P SCRIPTDIR --severity=warning
 	git ls-files -z -- $(ZSH_PATHS) | xargs -0r -n 1 zsh -n
 
 format-check: check-nix-format

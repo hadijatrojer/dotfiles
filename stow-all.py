@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import platform
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -22,11 +21,12 @@ class Package:
     no_folding: bool = False
 
 
-COMMON_PACKAGES = [
+PACKAGES = [
     Package("btop", REPO_ROOT),
     Package("debrief", REPO_ROOT),
     Package("foot", REPO_ROOT),
     Package("nvim", REPO_ROOT),
+    Package("noctalia", REPO_ROOT, no_folding=True),
     Package("pi", REPO_ROOT),
     Package("ramble", REPO_ROOT),
     Package("scripts", REPO_ROOT),
@@ -37,12 +37,6 @@ COMMON_PACKAGES = [
     Package("swayward", REPO_ROOT),
     Package("tmux", REPO_ROOT),
     Package("zsh", REPO_ROOT),
-]
-
-FEDORA_PACKAGES = [
-    Package("nautilus", REPO_ROOT),
-    Package("noctalia", REPO_ROOT, no_folding=True),
-    Package("systemd", REPO_ROOT),
 ]
 
 ZSH_PLUGINS_DEST = Path(".local/share/zsh-plugins")
@@ -73,16 +67,12 @@ def parse_args() -> argparse.Namespace:
     )
     mode.add_argument(
         "--apply",
+        "--update",
         dest="apply",
         action="store_true",
         help="Apply the selected packages with GNU Stow.",
     )
-    mode.add_argument(
-        "--update",
-        action="store_true",
-        help="Apply dotfiles and plugins, then update the Fedora Atomic deployment.",
-    )
-    parser.set_defaults(apply=False, update=False)
+    parser.set_defaults(apply=False)
     parser.add_argument(
         "--target",
         default=str(Path.home()),
@@ -94,24 +84,6 @@ def parse_args() -> argparse.Namespace:
         help="Print the exact stow commands before running them.",
     )
     return parser.parse_args()
-
-
-def is_fedora() -> bool:
-    os_release = Path("/etc/os-release")
-    if not os_release.exists():
-        return False
-
-    text = os_release.read_text(encoding="utf-8", errors="ignore").lower()
-    return "id=fedora" in text or "id_like=fedora" in text
-
-
-def selected_packages() -> list[Package]:
-    packages = list(COMMON_PACKAGES)
-
-    if platform.system().lower() == "linux" and is_fedora():
-        packages.extend(FEDORA_PACKAGES)
-
-    return packages
 
 
 def run_stow(package: Package, target: str, apply: bool, verbose: bool) -> int:
@@ -189,42 +161,20 @@ def run_zsh_plugins(target: str, apply: bool, verbose: bool) -> int:
     return failures
 
 
-def run_system_update(verbose: bool) -> int:
-    if platform.system().lower() != "linux" or not is_fedora():
-        print("\n[system-update]\nSkipped: this is not a Fedora Linux host.")
-        return 0
-
-    if not Path("/usr/bin/rpm-ostree").exists():
-        print("\n[system-update]\nSkipped: rpm-ostree is not installed.")
-        return 0
-
-    command = ["sudo", "rpm-ostree", "upgrade"]
-    if verbose:
-        print("+", " ".join(command))
-
-    print("\n[system-update]", flush=True)
-    return subprocess.run(command, cwd=REPO_ROOT, check=False).returncode
-
-
 def main() -> int:
     args = parse_args()
-    apply = args.apply or args.update
+    apply = args.apply
     target = os.path.abspath(os.path.expanduser(args.target))
     Path(target).mkdir(parents=True, exist_ok=True)
-    packages = selected_packages()
-
-    action = "Updating" if args.update else "Applying" if apply else "Checking"
+    action = "Applying" if apply else "Checking"
     print(f"{action} packages into {target}", flush=True)
 
     failures = 0
-    for package in packages:
+    for package in PACKAGES:
         print(f"\n[{package.name}]", flush=True)
         failures += run_stow(package, target, apply, args.verbose)
 
     failures += run_zsh_plugins(target, apply, args.verbose)
-
-    if not failures and args.update:
-        failures += run_system_update(args.verbose)
 
     if failures:
         print(f"\nCompleted with {failures} failed check(s).", file=sys.stderr)

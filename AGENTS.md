@@ -20,36 +20,29 @@ files that end up under `$HOME`, usually inside nested hidden paths such as
   skills in `skills/.agents/skills/<name>/`
 - System monitor:
   `btop/.config/btop/btop.conf`, `btop/.config/btop/themes/`
-- User services:
-  `systemd/.config/systemd/user/*.service`, `*.timer`, and `*.target.wants/`
-- Bootstrap and helpers:
-  `fedora/setup-*.sh`, package-list helpers in `fedora/`, and scripts in `scripts/`
-  (`rclone-mount.sh`)
+- System provisioning:
+  `nix/` (gardenpc host flake)
+- Helpers:
+  `stow-all.py` and scripts in `scripts/` such as `rclone-mount.sh`
 - Hardware telemetry:
   `scripts/sensor-logger.py`, its operational reference in
   `scripts/SENSOR-LOGGER.md`, and the user timer/service in
-  `systemd/.config/systemd/user/sensor-logger.{service,timer}`
+  `~/.config/systemd/user/sensor-logger.{service,timer}` on gardenpc
 
 Important: hidden-aware scans are required. Many important files live under
-`.config/`, and symlink trees under `systemd/.config/systemd/user/*wants/`
-matter just as much as the unit files themselves.
+`.config/`. Inspect systemd user enablement on the host when reviewing units.
 
 ## Build, Test, and Development Commands
 
-There is no compiled build. Validate the changed module directly, then stow it.
+Use the root dev shell for linting and tests. Validate changed Stow modules
+directly and preview changes before applying them.
 
 - `stow -nv <module>`: preview symlink changes for one module
 - `stow -v <module>`: apply a module into `$HOME`
 - `rg --hidden --glob '!.git' '<pattern>'`: search nested dotfiles quickly
 - `find . -path ./.git -prune -o -type f -print | sort`: full file scan
-- `find systemd/.config/systemd/user -type l -ls`: inspect user-unit symlinks
-- `bash -n fedora/setup-*.sh scripts/*.sh`: syntax check shell scripts
-- `shellcheck -x -P fedora fedora/*.sh scripts/*.sh sway/.config/sway/scripts/*`:
-  lint shell scripts and sourced package-list helpers
-- `shfmt -i 2 -d fedora/*.sh scripts/*.sh sway/.config/sway/scripts/*`:
-  check shell formatting using the repo's two-space shell convention
-- `systemd-analyze verify systemd/.config/systemd/user/*.{service,timer,target}`:
-  validate user service files
+- `nix develop --command make all`: run tests, lint, formatting, and Nix checks
+- `systemd-analyze --user verify <unit-file>`: validate a user service file
 - `sway -C -c sway/.config/sway/config`: validate the Sway configuration
 - `swayward validate -c swayward/.config/swayward/config.kdl`: validate the
   swayward configuration
@@ -102,7 +95,7 @@ causation by itself.
 
 ## Testing Guidelines
 
-No formal automated suite exists. Validation is per-file and per-module.
+Run `make all` in the root dev shell. Validate live behavior for changed modules.
 
 - Run syntax checks for every touched shell or Python script.
 - For Sway changes, reload the config or restart the affected component and

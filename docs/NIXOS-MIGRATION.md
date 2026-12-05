@@ -1,5 +1,8 @@
 # gardenpc NixOS migration spec
 
+Historical cutover record. See the [repository README](../README.md) for
+current provisioning and setup.
+
 Inventory from 2026-12-02. The proposed install starts with the existing work and desktop workflows, then adds applications where there is a clear use for them.
 
 ## Inventory
@@ -9,7 +12,7 @@ Inventory from 2026-12-02. The proposed install starts with the existing work an
 - **Host additions** — binutils, brightnessctl, Distrobox, Font Awesome, Foot, GCC/C++, Git, Git LFS, Chrome, grim, lm-sensors, make, Noctalia, playerctl, rclone, slurp, smartmontools, Steam controller udev rules, Stow, Sway/Swayward, tmux, wlr-randr, wlr portal, xdg-terminal-exec, Xwayland Satellite and zsh. Deployment metadata includes both the current and previous installs.
 - **Local tools** — mise has bat, btop, eza, fastfetch, fd, fzf, gcloud, gdu, gh, debrief, mdroots, ramble, zk, glow, jj, just, lazygit, marp-cli, Neovim, Node, Prettier, ripgrep, ShellCheck, shfmt, SQLite, Taplo, tokei, Tree-sitter, uv, Yazi and zoxide. Local binaries and npm globals include Codex, Rex, mu, mule, murmur, museum, muzzle, Ruff, ty, bash-language-server, TypeScript, typescript-language-server and VS Code language servers. The repo has pi extensions. Confirm pi's install source if it is still used.
 - **Apps outside Flatpak** — ChatGPT desktop launcher invokes a Distrobox named `chatgpt`. Chrome PWAs include Meet, Chat, Drive, Teams and YouTube. The AppImages directory contains no binaries.
-- **Services and state** — On-disk enabled links for GDrive and both Dropbox mounts, GDrive warmup, Flatpak updates, Cider watchdog, sensor logger, `dev` Toolbox start, Podman and Rex sockets, and Museum timer. Noctalia is wired to the Sway session target. Fedora had a PostgreSQL 17 Quadlet and a rootless `pg_data` volume, alongside three anonymous volumes. [User units](../systemd/.config/systemd/user/)
+- **Services and state** — On-disk enabled links for GDrive and both Dropbox mounts, GDrive warmup, Flatpak updates, Cider watchdog, sensor logger, `dev` Toolbox start, Podman and Rex sockets, and Museum timer. Noctalia is wired to the Sway session target. Fedora had a PostgreSQL 17 Quadlet and a rootless `pg_data` volume, alongside three anonymous volumes.
 
 ### Installed Flatpaks
 
@@ -77,9 +80,9 @@ Use [Martin's flake](../../Projects/martin-dotfiles/nix/flake.nix) and [Linux mo
 
 The Flatpak inventory documents the Fedora source system. Use a native NixOS install with Podman directly, and omit Flatpak, Toolbox, Distrobox and their startup or updater units. Defer the Fedora/GNOME bundle, Flatpak managers, extra monitoring tools, creative apps, and secondary media apps until a workflow calls for one. LibreOffice, pgAdmin, PostgreSQL 17, and the ChatGPT Distrobox stay in the source inventory only. Preserve any needed ChatGPT container data before retiring its launcher and updater. Use the shared npm manifest for pi and the mu/Museum tools. Use the root dev shell for the dotfiles language servers. Restore additional mise tools when their workflows are confirmed. Verify native package availability for any additional apps.
 
-Use a pinned [Luciole upstream Nix flake](https://github.com/noctalia-dev/luciole/blob/main/flake.nix) if the locked stable package set lacks it. Point Super+F and the directory default at Luciole. Port the two [image clipboard actions](../nautilus/README.md) to Luciole custom scripts and retain ImageMagick and wl-clipboard. Keep the existing portal routing for the initial trial. Use standalone Nautilus/GVfs as the fallback if the file-manager checks fail.
+Use a pinned [Luciole upstream Nix flake](https://github.com/noctalia-dev/luciole/blob/main/flake.nix) if the locked stable package set lacks it. Point Super+F and the directory default at Luciole. Port the two image clipboard actions to [Luciole custom scripts](../scripts/.local/share/luciole/scripts/) and retain ImageMagick and wl-clipboard. Keep the existing portal routing for the initial trial. Standalone Nautilus/GVfs was the proposed fallback during cutover.
 
-Preserve the Wi-Fi power-save setting used for calls, Europe/London, the existing login and numeric UID, and the display and input configuration. Start with zram and review the Fedora overrides after baseline testing. Those overrides specify zstd, logical size equal to RAM, a half-RAM resident cap, swap priority 100 and custom VM sysctls. [Fedora host settings](../fedora/etc/)
+Preserve the Wi-Fi power-save setting used for calls, Europe/London, the existing login and numeric UID, and the display and input configuration. Start with zram and review the Fedora overrides after baseline testing. Those overrides specified zstd, logical size equal to RAM, a half-RAM resident cap, swap priority 100 and custom VM sysctls.
 
 ## App versions at cutover
 
@@ -220,7 +223,7 @@ Use the Fedora backup as a source for selected files. Keep its directory tree on
 | A fresh dotfiles checkout and reviewed local edits | Restored Stow symlinks, old `~/.local/bin` wrappers, mise shims and tool directories, old npm globals, LuaRocks, and container storage |
 | Reviewed service definitions for cloud mounts, the sensor logger, and any retained agents | All old systemd unit directories, masks, drop-ins, and enablement links, including `~/.config/systemd/user` and `~/.local/share/systemd/user`. Also leave out `~/.config/environment.d`, old portal overrides, and `~/.config/containers/systemd`. Keep Fedora’s `gamemode.ini` and any Muzzle probe units in the backup. |
 
-The Fedora backup contains the old `sway-session.target` and `noctalia.service`, plus enablement links that point into `/var/home` or at Fedora’s `/usr/lib/systemd/user/podman.socket`. Recreate desired units and enablement on NixOS. Let NixOS supply the session target, Noctalia, and portal units. Skip the repo’s entire Fedora `systemd` Stow module. For retained units, review executable paths, timers, dependencies, and ownership before copying or porting individual files.
+The Fedora backup contains the old `sway-session.target` and `noctalia.service`, plus enablement links that point into `/var/home` or at Fedora’s `/usr/lib/systemd/user/podman.socket`. Recreate desired units and enablement on NixOS. Let NixOS supply the session target, Noctalia, and portal units. The cutover skipped the former Fedora `systemd` Stow module. For retained units, review executable paths, timers, dependencies, and ownership before copying or porting individual files.
 
 Regenerate Rex’s socket and service together if enabling Rex. Fedora used `/var/home/hadijatrojer`, while this NixOS install uses `/home/hadijatrojer`. Check socket paths and enablement links as well as `ExecStart`. Regenerate the Museum timer and service with the current npm location and NixOS PATH. Review local fonts separately. Foot’s Geist Mono is already declared by NixOS.
 
