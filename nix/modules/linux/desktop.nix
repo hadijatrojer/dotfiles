@@ -127,6 +127,7 @@ in
     wl-clipboard
     grim
     slurp
+    wayfreeze
     brightnessctl
     playerctl
     jq

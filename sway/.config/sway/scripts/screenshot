@@ -3,7 +3,6 @@ set -euo pipefail
 
 target_dir="$(xdg-user-dir PICTURES)/Screenshots"
 target="${target_dir}/$(date +'%Y-%m-%d-%H%M%S.png')"
-wayfreeze="${HOME}/.cargo/bin/wayfreeze"
 
 mkdir -p "$target_dir"
 
@@ -32,8 +31,8 @@ clamp_satty_window() {
   done
 }
 
-if [[ -x "$wayfreeze" ]]; then
-  "$wayfreeze" &
+if command -v wayfreeze >/dev/null 2>&1; then
+  wayfreeze &
   freeze_pid="$!"
   sleep 0.1
 fi
