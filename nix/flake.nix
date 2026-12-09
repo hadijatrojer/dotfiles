@@ -37,6 +37,31 @@
       url = "github:martintrojer/ramble";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mu = {
+      url = "github:mu-crew/mu";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mule = {
+      url = "github:mu-crew/mule";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    murmur = {
+      url = "github:mu-crew/murmur";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    museum = {
+      url = "github:mu-crew/museum";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    muzzle = {
+      url = "github:mu-crew/muzzle";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mu-crew-dotfiles = {
+      url = "github:mu-crew/dotfiles";
+      flake = false;
+    };
   };
 
   outputs =
@@ -56,6 +81,7 @@
           ./modules/cli.nix
           ./modules/fonts.nix
           ./modules/linux/base.nix
+          ./modules/linux/crew.nix
           ./modules/linux/desktop.nix
           ./modules/linux/gaming.nix
           ./hosts/gardenpc

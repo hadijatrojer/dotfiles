@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./local-model.nix
   ];
 
   networking.hostName = "gardenpc";

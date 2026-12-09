@@ -20,6 +20,7 @@ let
     codex
     jujutsu
     neovim
+    pi-coding-agent
     uv
     yazi
   ];

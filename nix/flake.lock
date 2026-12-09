@@ -61,6 +61,123 @@
         "type": "github"
       }
     },
+    "mu": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796725389,
+        "narHash": "sha256-MWg3xxKprqJ9mqvXEAm1/jwz0SId4kTtP57fI1RWEUQ=",
+        "owner": "mu-crew",
+        "repo": "mu",
+        "rev": "969b8214d653a32aec4af20722f740d60f93f1f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "mu",
+        "type": "github"
+      }
+    },
+    "mu-crew-dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796727911,
+        "narHash": "sha256-gNaKBsQzF+J0QhWADlZ/rNNKdta2n4r0hMPWZz5s0oE=",
+        "owner": "mu-crew",
+        "repo": "dotfiles",
+        "rev": "b4225bd004ecf47c0f5760fe7fd080463e51c76f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "dotfiles",
+        "type": "github"
+      }
+    },
+    "mule": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1796731484,
+        "narHash": "sha256-JNKpZJdjIqvyjnI03jc4HLKK6HTsaEiD8M3jbg4oFzk=",
+        "owner": "mu-crew",
+        "repo": "mule",
+        "rev": "747e17b64b5f685cbce0f95b2eaba40b51db80e5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "mule",
+        "type": "github"
+      }
+    },
+    "murmur": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796639688,
+        "narHash": "sha256-xKn2eI2zg1olpI5uO5CsqEzk6QBGBr9+SBWuC9D+Tsc=",
+        "owner": "mu-crew",
+        "repo": "murmur",
+        "rev": "66ceecec983b2157bf0ec8b7e0ac1c8f450e9cc5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "murmur",
+        "type": "github"
+      }
+    },
+    "museum": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796725054,
+        "narHash": "sha256-uBxV0csswJ8o56MM44KptVWBslrhMKLGKdBjyHpusMA=",
+        "owner": "mu-crew",
+        "repo": "museum",
+        "rev": "60bc08fa8ff9123ce74870f79b40c6fa4dc5288c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "museum",
+        "type": "github"
+      }
+    },
+    "muzzle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796725054,
+        "narHash": "sha256-nT5LKlz5VY8nUgPJDuxozXwc7Nxd1uHnhroImt7T+uY=",
+        "owner": "mu-crew",
+        "repo": "muzzle",
+        "rev": "0f90c8d46f330939dd77da8e70c46beb706b7986",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mu-crew",
+        "repo": "muzzle",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796465000,
@@ -118,6 +235,12 @@
         "debrief": "debrief",
         "luciole": "luciole",
         "mdroots": "mdroots",
+        "mu": "mu",
+        "mu-crew-dotfiles": "mu-crew-dotfiles",
+        "mule": "mule",
+        "murmur": "murmur",
+        "museum": "museum",
+        "muzzle": "muzzle",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "ramble": "ramble",
@@ -130,6 +253,27 @@
       "inputs": {
         "nixpkgs": [
           "mdroots",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796551691,
+        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "mule",
           "nixpkgs"
         ]
       },

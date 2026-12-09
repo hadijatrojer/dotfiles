@@ -14,8 +14,7 @@ PYTHON_FILES = git ls-files -z -- '*.py' $(PYTHON_SCRIPTS)
 SHELL_FILES = git ls-files -z -- $(SHELL_PATHS)
 NIX_FILES = git ls-files -z -- '*.nix'
 
-.PHONY: all check-all test lint format-check format check-nix check-nix-format \
-	npm-check npm-sync npm-update
+.PHONY: all check-all test lint format-check format check-nix check-nix-format
 
 all: test lint format-check check-nix
 
@@ -50,12 +49,3 @@ format:
 	$(PYTHON_FILES) | xargs -0r ruff format --isolated
 	$(SHELL_FILES) | xargs -0r shfmt -i 2 -w
 	$(NIX_FILES) | xargs -0r nixfmt
-
-npm-check:
-	$(PYTHON) npm/sync.py --check
-
-npm-sync:
-	$(PYTHON) npm/sync.py
-
-npm-update:
-	$(PYTHON) npm/sync.py --update

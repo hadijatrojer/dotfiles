@@ -40,23 +40,27 @@ that environment so it inherits the tools.
   applies the formatters to tracked files.
 - `make check-nix` runs nixfmt, Deadnix, Statix, and both flake checks, then
   builds gardenpc without activating it or updating either lock file.
-- `make npm-check` checks the user-wide npm packages separately.
 
 Run any target from the dev shell or use `nix develop --command make all`.
 
 The system flake in `nix/` manages gardenpc on NixOS 26.11 stable. Codex,
-Jujutsu, Neovim, uv, and Yazi use its separate `nixpkgs-unstable` input. Update
-that pin independently with `nix flake update --flake ./nix nixpkgs-unstable`.
+Jujutsu, Neovim, Pi, uv, Yazi, and llama.cpp use its separate `nixpkgs-unstable`
+input. Update that pin independently with `nix flake update --flake ./nix nixpkgs-unstable`.
 Other projects can declare their own language servers and tool versions in
-their dev shells. Agent commands listed in `npm/globals.txt` remain available
-through `~/.local/bin`.
+their dev shells.
 
 ## Gardenpc setup
 
 1. Apply the system flake with `nh os switch "$HOME/dotfiles/nix"`.
 2. Preview and apply the Stow packages. Set Luciole as the directory handler with
    `xdg-mime default dev.noctalia.luciole.desktop inode/directory`.
-3. Run `nix develop --command make npm-sync` to install the user-wide agent tools.
+
+The system flake installs Pi and the mu-crew tools. The `crew-init` user unit
+runs setup at login and after upgrades to the crew packages. The
+`pi-local-model` user unit installs Pi's llama-swap discovery extension.
+Pi reads the model catalog from `127.0.0.1:11435`, where llama-swap serves
+Ornith-1.5-9B on demand. Use
+`pi --provider llama-swap --model ornith-1.5-9b` to select it explicitly.
 
 The NixOS desktop module supplies the portals, session target, Noctalia service,
 and Cider watchdog. Gardenpc's Dropbox and sensor logger units are maintained
