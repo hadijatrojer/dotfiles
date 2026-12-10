@@ -230,6 +230,18 @@
         "type": "github"
       }
     },
+    "rex-release": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-ghZJ5SjFNQAQTr/2DW4CYF4ddLdkrYDOnSWxp8bbv3w=",
+        "type": "file",
+        "url": "https://blob.superlogical.com/api/releases/rex/stable"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://blob.superlogical.com/api/releases/rex/stable"
+      }
+    },
     "root": {
       "inputs": {
         "debrief": "debrief",
@@ -244,6 +256,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "ramble": "ramble",
+        "rex-release": "rex-release",
         "swayward": "swayward",
         "vtmux": "vtmux"
       }

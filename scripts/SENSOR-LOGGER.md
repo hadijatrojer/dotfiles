@@ -4,8 +4,8 @@ Periodically samples `sensors -j` and stores hardware readings (temperatures,
 power, voltages, currents, fans) in a SQLite database for later analysis.
 
 - **Script:** `scripts/sensor-logger.py`
-- **Units on gardenpc:** `~/.config/systemd/user/sensor-logger.{service,timer}`
-- **Cadence:** every 5 min (`OnUnitActiveSec=5min`, `OnBootSec=2min`)
+- **Units on gardenpc:** defined in `nix/hosts/gardenpc/default.nix`
+- **Cadence:** every 5 min (`OnUnitActiveSec=5min`, `OnStartupSec=2min`)
 - **Database:** `${XDG_STATE_HOME:-~/.local/state}/sensor-logger/sensors.db`
   (WAL mode)
 

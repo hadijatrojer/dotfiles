@@ -57,6 +57,10 @@
       url = "github:mu-crew/dotfiles";
       flake = false;
     };
+    rex-release = {
+      url = "file+https://blob.superlogical.com/api/releases/rex/stable";
+      flake = false;
+    };
   };
 
   outputs =

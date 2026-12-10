@@ -1,11 +1,34 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }:
 
 let
+  rexRelease = builtins.fromJSON (builtins.readFile inputs.rex-release);
+  rexArtifact = lib.findFirst (
+    artifact: artifact.filename == "rex-linux-amd64.tar.gz"
+  ) (throw "Rex stable release has no Linux amd64 archive") rexRelease.artifacts;
+  rex = pkgs.stdenvNoCC.mkDerivation {
+    pname = "rex-server";
+    inherit (rexRelease) version;
+    src = pkgs.fetchurl {
+      url = rexArtifact.downloadUrl;
+      inherit (rexArtifact) sha256;
+    };
+    sourceRoot = ".";
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    dontConfigure = true;
+    dontBuild = true;
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 rex "$out/bin/rex"
+      ln -s rex "$out/bin/rex-open"
+      runHook postInstall
+    '';
+  };
   mounts = {
     dropbox-personal = "Personal Dropbox";
     dropbox-work = "Work Dropbox";
@@ -35,7 +58,69 @@ in
 
   networking.hostName = "gardenpc";
 
-  systemd.user.services = lib.mapAttrs mountService mounts;
+  environment.systemPackages = [ rex ];
+
+  systemd.user.services = lib.mapAttrs mountService mounts // {
+    rex = {
+      description = "Rex personal server";
+      requires = [ "rex.socket" ];
+      after = [ "rex.socket" ];
+      restartIfChanged = false;
+      environment = {
+        GODEBUG = "";
+        REX_CGROUP_DELEGATED = "1";
+        PATH = lib.mkForce "%h/.local/bin:/run/wrappers/bin:/run/current-system/sw/bin";
+      };
+      serviceConfig = {
+        Type = "notify";
+        ExecStartPre = "${pkgs.coreutils}/bin/rm -f %t/rex/login-server.sock";
+        ExecStart = "${rex}/bin/rex server run --log-format text";
+        ExecStopPost = "${pkgs.coreutils}/bin/rm -f %t/rex/login-server.sock";
+        Restart = "on-failure";
+        RestartSec = "5s";
+        KillMode = "mixed";
+        OOMPolicy = "continue";
+        OOMScoreAdjust = 0;
+        Delegate = true;
+        DelegateSubgroup = "server";
+      };
+    };
+    sensor-logger = {
+      description = "Log sensor readings to SQLite";
+      path = [
+        pkgs.lm_sensors
+        pkgs.libnotify
+      ];
+      unitConfig.ConditionPathExists = "%h/dotfiles/scripts/sensor-logger.py";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${lib.getExe pkgs.python3} %h/dotfiles/scripts/sensor-logger.py";
+        Nice = 10;
+      };
+    };
+  };
+
+  systemd.user.sockets.rex = {
+    description = "Rex personal server socket";
+    wantedBy = [ "sockets.target" ];
+    socketConfig = {
+      ListenStream = "%t/rex/server.sock";
+      SocketMode = "0600";
+      DirectoryMode = "0700";
+      RemoveOnStop = true;
+    };
+  };
+
+  systemd.user.timers.sensor-logger = {
+    description = "Periodically log sensor readings to SQLite";
+    wantedBy = [ "timers.target" ];
+    unitConfig.ConditionUser = "hadijatrojer";
+    timerConfig = {
+      OnStartupSec = "2min";
+      OnUnitActiveSec = "5min";
+      AccuracySec = "30s";
+    };
+  };
 
   services.displayManager.noctalia-greeter = {
     cursorTheme.package = pkgs.adwaita-icon-theme;
