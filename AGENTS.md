@@ -53,6 +53,11 @@ readings alone cannot attribute changes to a process.
 
 ## Changes and commits
 
+- During flake maintenance, check the latest stable releases of [Luciole](https://github.com/noctalia-dev/luciole/releases)
+  and [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter/releases).
+  Review release notes before bumping Luciole's tag in `nix/flake.nix`.
+  For Greeter, compare upstream with the version in the pinned host Nixpkgs
+  and flag any useful release that has yet to land there.
 - Keep credentials out of Git. Parameterize or document host-specific paths,
   wallpapers, and outputs. Prefer user services and repo-managed overrides,
   with relative symlinks in `*.target.wants/` where practical.

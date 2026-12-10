@@ -57,6 +57,12 @@ their dev shells.
 2. Preview and apply the Stow packages. Set Luciole as the directory handler with
    `xdg-mime default dev.noctalia.luciole.desktop inode/directory`.
 
+After the first switch, use `nix-sync` for later switches. It forwards options
+such as `--dry` and `--update` to `nh os switch`, reports failed user units,
+and flags Rex upgrades that may need a manual restart. For an authenticated
+one-off fetch, use `gh-nix nix ...` or `gh-nix nh ...` from your normal shell.
+The system flake also packages the headless T3 Code command as `t3`.
+
 The system flake installs Pi and the mu-crew tools. The `crew-init` user unit
 runs setup at login and after upgrades to the crew packages. The
 `pi-local-model` user unit installs Pi's llama-swap discovery extension.

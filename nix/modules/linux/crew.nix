@@ -38,6 +38,7 @@ in
   systemd.user.services.crew-init = {
     description = "Initialize mu-crew tools and register Pi extensions";
     wantedBy = [ "default.target" ];
+    unitConfig.ConditionUser = "hadijatrojer";
     restartTriggers = [ crewInit ];
     path = [ "/run/current-system/sw" ];
     serviceConfig = {

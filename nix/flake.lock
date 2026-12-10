@@ -27,15 +27,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796855524,
-        "narHash": "sha256-ehNYRZqG7XBcY6NTmN1AdG5LUVPoSDoxHGA+g2bhdbk=",
+        "lastModified": 1796736817,
+        "narHash": "sha256-xAcx7kw0XKDF33/76PbunuN19CEMWNm08Wsde/cvU48=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "fec4265c3a3fc55834972b47eed1b527b6afa2c6",
+        "rev": "cee9d89f85be28be2a7439f300edaccf13da9454",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
+        "ref": "v1.1.0",
         "repo": "luciole",
         "type": "github"
       }
@@ -258,6 +259,7 @@
         "ramble": "ramble",
         "rex-release": "rex-release",
         "swayward": "swayward",
+        "t3code-sums": "t3code-sums",
         "vtmux": "vtmux"
       }
     },
@@ -322,6 +324,18 @@
         "repo": "swayward",
         "rev": "a93614a59f0e980e64d4a6d0d75f93a35cbb107a",
         "type": "github"
+      }
+    },
+    "t3code-sums": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-0Rce9UfGpEH1ic6h5fqAjBqN4H1HZ5MZeZgSO2aSv2U=",
+        "type": "file",
+        "url": "https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS"
       }
     },
     "vtmux": {

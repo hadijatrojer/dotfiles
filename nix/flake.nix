@@ -11,7 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {
-      url = "github:noctalia-dev/luciole";
+      url = "github:noctalia-dev/luciole/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -59,6 +59,10 @@
     };
     rex-release = {
       url = "file+https://blob.superlogical.com/api/releases/rex/stable";
+      flake = false;
+    };
+    t3code-sums = {
+      url = "file+https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS";
       flake = false;
     };
   };
