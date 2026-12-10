@@ -165,11 +165,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796725054,
-        "narHash": "sha256-nT5LKlz5VY8nUgPJDuxozXwc7Nxd1uHnhroImt7T+uY=",
+        "lastModified": 1796903035,
+        "narHash": "sha256-ZZNRR4XEM4iYcxN/dkfRaiqAVKT5/FkqJQ1lPmOicWY=",
         "owner": "mu-crew",
         "repo": "muzzle",
-        "rev": "0f90c8d46f330939dd77da8e70c46beb706b7986",
+        "rev": "e9c13709a9c9207d6b76f6f968795b730763dd0f",
         "type": "github"
       },
       "original": {
