@@ -1,7 +1,8 @@
 # gardenpc NixOS migration spec
 
-Historical cutover record. See the [repository README](../README.md) for
-current provisioning and setup.
+Historical cutover record. The inventory, package versions, and restore steps
+below reflect the migration plan. See the [repository README](../README.md) and
+[post-cutover decisions](#post-cutover-decisions) for the current setup.
 
 Inventory from 2026-12-02. The proposed install starts with the existing work and desktop workflows, then adds applications where there is a clear use for them.
 
@@ -261,5 +262,13 @@ Keep Swayward, Swaywardlock, and Luciole following the host flake’s `nixpkgs` 
 - Run `sudo root-drift` to compare the live Btrfs root with the read-only baseline snapshot at `/.root-clean`. It reports changes without writing to either filesystem. Exit status 0 means clean, 1 means differences, and 2 means the audit could not run.
 
 - The PostgreSQL Quadlet, container, image, and live `pg_data` volume were removed from gardenpc. The private SQL recovery dump is kept outside the checkout under `~/.local/state/postgres-retired-*/`. Keep Podman for other workloads.
-- Leave the rclone Google Drive mount and warmup units disabled until reauthorization. Both Dropbox mounts are independent of Google Drive.
+- On 2026-12-10, gardenpc moved both Dropbox mounts, Google Drive, Rex, and the
+  sensor logger into the [NixOS host module](../nix/hosts/gardenpc/default.nix).
+  Google Drive is enabled at graphical login and needs reauthorization with
+  `rclone config reconnect GDrive:`. The warmup timer was retired. Museum keeps
+  its user-local timer, installed by `museum init` through `crew-init`.
+- The same cleanup removed system-wide `nodejs`, `sqlite`, `tokei`, and
+  `swaywardlock`. Both compositors use Noctalia's lock action. The dotfiles dev
+  shell supplies `nodejs-slim` for language servers, and SQLite and tokei are
+  available on demand.
 - Recreate the Chrome web apps from Chrome when ready. Do not restore the Fedora launchers that call `/var/home/hadijatrojer/.local/bin/chrome-launch`.

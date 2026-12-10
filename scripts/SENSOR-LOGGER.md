@@ -237,7 +237,8 @@ Unified view across raw + rollups (approximate, for whole-history charts): query
 
 ```sh
 DB=~/.local/state/sensor-logger/sensors.db
-sqlite3 "$DB" -header -column "SELECT DISTINCT chip, feature FROM readings;"
+nix shell nixpkgs#sqlite -c sqlite3 -readonly -header -column "$DB" \
+  "SELECT DISTINCT chip, feature FROM readings;"
 ```
 
 ## Refreshing the HTML health report
@@ -254,8 +255,8 @@ so do not copy only `sensors.db` with `cp`: recent rows may still be in its
 ```sh
 SENSOR_DB="${XDG_STATE_HOME:-$HOME/.local/state}/sensor-logger/sensors.db"
 SENSOR_SNAPSHOT="$(mktemp --suffix=-sensor-logger.db)"
-sqlite3 "$SENSOR_DB" ".backup '$SENSOR_SNAPSHOT'"
-sqlite3 "$SENSOR_SNAPSHOT" "PRAGMA integrity_check;"
+nix shell nixpkgs#sqlite -c sqlite3 -readonly "$SENSOR_DB" ".backup '$SENSOR_SNAPSHOT'"
+nix shell nixpkgs#sqlite -c sqlite3 -readonly "$SENSOR_SNAPSHOT" "PRAGMA integrity_check;"
 ```
 
 The integrity check must print `ok`. Then ask Codex to use the Data Analytics

@@ -32,6 +32,8 @@ The root flake provides this repo's language servers, formatters, and validation
 tools. Enter with `nix develop`, or run `direnv allow` once in this checkout to
 load them automatically in shells that have the direnv hook. Start Neovim from
 that environment so it inherits the tools.
+The dev shell provides Node through `nodejs-slim` for its language servers.
+For one-off tools in Zsh, use `n <package> [args…]`, such as `n tokei`.
 
 - `make`, `make all`, or `make check-all` runs tests, lint, formatting, and Nix checks.
 - `make test` runs the Luciole clipboard tests. `make lint` checks Python, Bash,
@@ -63,8 +65,12 @@ Ornith-1.5-9B on demand. Use
 `pi --provider llama-swap --model ornith-1.5-9b` to select it explicitly.
 
 The NixOS desktop module supplies the portals, session target, Noctalia service,
-and Cider watchdog. Gardenpc's Dropbox and sensor logger units are maintained
-locally under `~/.config/systemd/user/`. See [Noctalia settings](noctalia/README.md) and the
+and Cider watchdog. The [gardenpc host module](nix/hosts/gardenpc/default.nix)
+defines the Dropbox and Google Drive mounts, Rex socket and service, and
+sensor logger timer. Google Drive is enabled at graphical login and currently
+needs reauthorization with `rclone config reconnect GDrive:`. Museum's
+user-local timer is installed by `museum init` through `crew-init`.
+See [Noctalia settings](noctalia/README.md) and the
 [historical migration notes](docs/NIXOS-MIGRATION.md).
 
 ## Notes

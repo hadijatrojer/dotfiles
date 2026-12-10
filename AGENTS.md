@@ -1,147 +1,61 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Layout
 
-This is a GNU Stow-style Linux dotfiles repo. Each top-level directory maps to
-files that end up under `$HOME`, usually inside nested hidden paths such as
-`.config/`.
+This is a GNU Stow dotfiles repo. Packages mirror paths under `$HOME`.
+Use hidden-aware searches such as `rg --hidden --glob '!.git' '<pattern>'`.
+See [README.md](README.md) for the module map. Stow `sway` and `swayward`
+together because both use `sway/.config/sway/scripts/`. The gardenpc system
+flake lives in `nix/`.
 
-- Window manager and desktop behavior:
-  `sway/.config/sway/` (`config`, `theme.conf`, `scripts/`);
-  `swayward/.config/swayward/config.kdl` (KDL port of the Sway config; it
-  calls `sway/.config/sway/scripts/`, so stow both)
-- Desktop shell and terminal:
-  `noctalia/.config/noctalia/` (settings),
-  `foot/.config/foot/foot.ini`
-- Shell and editor:
-  `zsh/.zshrc`, `vscode/settings.json`
-- System monitor:
-  `btop/.config/btop/btop.conf`, `btop/.config/btop/themes/`
-- System provisioning:
-  `nix/` (gardenpc host flake)
-- Helpers:
-  `stow-all.py` and scripts in `scripts/` such as `rclone-mount.sh`
-- Hardware telemetry:
-  `scripts/sensor-logger.py`, its operational reference in
-  `scripts/SENSOR-LOGGER.md`, and the user timer/service in
-  `~/.config/systemd/user/sensor-logger.{service,timer}` on gardenpc
+## Validation
 
-Important: hidden-aware scans are required. Many important files live under
-`.config/`. Inspect systemd user enablement on the host when reviewing units.
+- Run `nix develop --command make all` for tests, lint, formatting, and the
+  NixOS build. Check the syntax of any touched shell or Python scripts.
+- Preview Stow changes with `stow -nv <module>` before applying with
+  `stow -v <module>`.
+- Validate Sway with `sway -C -c sway/.config/sway/config` and Swayward with
+  `swayward validate -c swayward/.config/swayward/config.kdl`. Reload the
+  affected compositor or Noctalia and verify behavior. Open Foot to check
+  changes to its appearance or behavior.
+- For user units, run `systemd-analyze --user verify <unit-file>`. Check live
+  enablement and the loaded unit path, reload with `systemctl --user daemon-reload`,
+  and test the affected start or restart path.
+- For tools outside the dev shell, check `mise ls`, `mise which <tool>`, and
+  `mise registry <tool>`. Use `mise exec -- <command>` for configured tools
+  and `mise x <tool>@latest -- <command>` for one-offs. Keep one-off tools
+  out of global mise config.
 
-## Build, Test, and Development Commands
+## Sensor logger
 
-Use the root dev shell for linting and tests. Validate changed Stow modules
-directly and preview changes before applying them.
+Read [scripts/SENSOR-LOGGER.md](scripts/SENSOR-LOGGER.md) before changing the
+logger or interpreting its data. Gardenpc's NixOS host module defines the
+five-minute user timer. The database is
+`${XDG_STATE_HOME:-$HOME/.local/state}/sensor-logger/sensors.db`.
 
-- `stow -nv <module>`: preview symlink changes for one module
-- `stow -v <module>`: apply a module into `$HOME`
-- `rg --hidden --glob '!.git' '<pattern>'`: search nested dotfiles quickly
-- `find . -path ./.git -prune -o -type f -print | sort`: full file scan
-- `nix develop --command make all`: run tests, lint, formatting, and Nix checks
-- `systemd-analyze --user verify <unit-file>`: validate a user service file
-- `sway -C -c sway/.config/sway/config`: validate the Sway configuration
-- `swayward validate -c swayward/.config/swayward/config.kdl`: validate the
-  swayward configuration
+Investigate with read-only queries via `nix shell nixpkgs#sqlite -c sqlite3 -readonly`.
+Raw readings normally cover 14 days. For hourly and daily rollups, compute
+averages as `sm / cnt`. Timestamps are UTC Unix seconds. Use SQLite's
+`'localtime'` modifier to compare readings with local desktop events. Hardware
+readings alone cannot attribute changes to a process.
 
-### Mise-managed tools
+## Style and theming
 
-Some development tools are provided through `mise` rather than system
-packages. Before concluding that a command is unavailable, check `mise ls`,
-`mise which <tool>`, and `mise registry <tool>`. Run configured tools with
-`mise exec -- <command>`; run an unconfigured registry tool temporarily with
-`mise x <tool>@latest -- <command>`. In particular, SQLite is available as the
-`sqlite` mise tool, so use:
+- Match surrounding indentation and naming. Use two spaces where established
+  in shell, JSONC, and INI-style files, and four in Python. Use lowercase, descriptive,
+  hyphenated script names and short comments where needed. Use Bash shebangs
+  and `set -euo pipefail` for non-trivial shell scripts. Follow PEP 8, prefer
+  small functions, and add type hints where useful.
+- Read [THEME.md](THEME.md) before changing color, opacity, or typography.
+  `sway/.config/sway/theme.conf` is the Latte palette source. Keep Swayward's
+  inline values and Zsh prompt accents aligned. Foot and Btop use Mocha.
+  Document semantic visual changes where they live.
 
-```sh
-mise x sqlite@latest -- sqlite3 <database> '<query>'
-```
+## Changes and commits
 
-Do not add a tool to the global mise configuration merely to perform a
-one-off repository check.
-
-### Sensor logger data
-
-The sensor logger runs from a systemd user timer every five minutes and writes
-to `${XDG_STATE_HOME:-$HOME/.local/state}/sensor-logger/sensors.db`. Read
-`scripts/SENSOR-LOGGER.md` before changing the logger or interpreting its
-data; it documents the schema, retention tiers, sensor mappings, alerts, and
-example queries.
-
-Use read-only queries for investigations. Raw readings normally cover the
-latest 14 days; older data is progressively rolled up hourly and daily.
-Rollup averages must be calculated as `sm / cnt` rather than treating `sm` as
-an average. Timestamps are stored as Unix seconds in UTC; add SQLite's
-`'localtime'` modifier when correlating readings with local desktop events.
-The database records hardware measurements, not process attribution, so a
-temperature or power change can support a process diagnosis but cannot prove
-causation by itself.
-
-## Coding Style & Naming Conventions
-
-- Shell scripts: use `#!/usr/bin/env bash` or `#!/bin/bash`; add
-  `set -euo pipefail` for non-trivial scripts.
-- Python: follow PEP 8, prefer small functions, add type hints where useful.
-- Indentation: preserve the surrounding file style.
-  Use 2 spaces in shell, JSONC, and INI-style files when that is the local
-  convention; use 4 spaces in Python.
-- File names: lowercase and descriptive; prefer hyphenated script names such as
-  `setup-sway.sh`.
-- Comments: keep them short and only where the config is otherwise hard to
-  reason about.
-
-## Testing Guidelines
-
-Run `make all` in the root dev shell. Validate live behavior for changed modules.
-
-- Run syntax checks for every touched shell or Python script.
-- For Sway changes, reload the config or restart the affected component and
-  verify behavior manually.
-- For Foot changes, open the app and verify appearance or behavior
-  directly.
-- For Noctalia changes, reload its config or restart the affected service
-  and verify the relevant desktop behavior.
-- For theming work, read `THEME.md` first and keep palette changes synchronized
-  across Sway, Foot, Btop, and any shell prompt
-  accents.
-- For systemd changes, run `systemctl --user daemon-reload` and test the
-  relevant unit start or restart path.
-- For Stow-impacting changes, run `stow -nv <module>` before applying.
-
-## Theming & Visual Consistency
-
-- Start with `THEME.md` before editing colors, opacity, or typography.
-- Treat `sway/.config/sway/theme.conf` as the palette source of truth.
-- Keep Catppuccin Latte values aligned across:
-  - `sway/.config/sway/theme.conf`
-  - `swayward/.config/swayward/config.kdl` (hex values inline; KDL has no
-    variables)
-  - `zsh/.zsh/tools.zsh` when prompt accent colors change
-- Treat `foot/.config/foot/foot.ini` as an explicit Catppuccin
-  Mocha exception unless you intend to change the terminal separately.
-- Treat `btop/.config/btop/btop.conf` and
-  `btop/.config/btop/themes/catppuccin-mocha.theme` as explicit Catppuccin
-  Mocha exceptions unless you intend to change Btop separately.
-- If a visual change is semantic rather than purely palette-based, document it
-  where it lives instead of forcing it into `theme.conf`.
-
-## Commit & Pull Request Guidelines
-
-Recent commits use short, imperative subjects such as `sway tweaks`,
-`cleanup setup scripts`, and `macchiato`.
-
-- Keep commit subjects concise, roughly 2 to 6 words.
-- Lowercase subjects are acceptable and match current history.
-- Group related config changes together; avoid mixing desktop, shell, and
-  systemd work in one commit unless the change is intentionally cross-cutting.
-- PRs should include the purpose, affected modules, manual verification steps,
-  and screenshots for visible UI or theme changes.
-
-## Security & Configuration Tips
-
-- Never commit secrets, tokens, or machine-specific credentials.
-- Prefer parameterized or documented paths for wallpapers, output names, and
-  host-specific resources.
-- Prefer relative symlinks in `*.target.wants/` where practical.
-- Favor user services and repo-managed overrides instead of editing system-wide
-  files directly.
+- Keep credentials out of Git. Parameterize or document host-specific paths,
+  wallpapers, and outputs. Prefer user services and repo-managed overrides,
+  with relative symlinks in `*.target.wants/` where practical.
+- Group related changes and use short, imperative commit subjects. Include the
+  purpose, affected modules, verification steps, and screenshots of visible
+  changes in PRs.
