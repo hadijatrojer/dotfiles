@@ -9,7 +9,6 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
   swaywardPkg = inputs.swayward.packages.${system}.default;
-  swaywardlockPkg = inputs.swaywardlock.packages.${system}.default;
   sessionData = "${config.services.displayManager.sessionData.desktops}/share";
   greeter = config.services.displayManager.noctalia-greeter;
   # NixOS systemd.user.services resets PATH to a minimal store-only path unless
@@ -57,12 +56,11 @@ in
 
   security.pam.services.noctalia = { };
 
-  # Both compositors + both lock screens from Day 1.
+  # Register both compositor sessions.
   programs.sway.enable = true;
   services.displayManager.sessionPackages = [ swaywardPkg ];
 
   security.pam.services.swaylock = { };
-  security.pam.services.swaywardlock = { };
 
   # Audio & desktop portals
   security.rtkit.enable = true;
@@ -112,7 +110,6 @@ in
     adwaita-icon-theme
     # Compositor / session stack
     swaywardPkg
-    swaywardlockPkg
     swaylock
     inputs.luciole.packages.${system}.default
     noctalia

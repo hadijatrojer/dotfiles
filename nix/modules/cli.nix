@@ -49,10 +49,8 @@ in
       zoxide
 
       # Runtimes & utilities
-      nodejs
       python3
       rsync
-      sqlite
 
       # Media, cloud & hardware diagnostics
       imagemagick

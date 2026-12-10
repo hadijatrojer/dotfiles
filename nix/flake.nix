@@ -10,11 +10,6 @@
       url = "github:swayward-wm/swayward/a93614a59f0e980e64d4a6d0d75f93a35cbb107a";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    swaywardlock = {
-      url = "github:swayward-wm/swaywardlock/8516168c546f48c0901d6469f48e080b1468a3b4";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     luciole = {
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
