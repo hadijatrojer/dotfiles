@@ -17,7 +17,7 @@
               bash
               gcc
               gnumake
-              nodejs
+              nodejs-slim
               python3
               zsh
 
