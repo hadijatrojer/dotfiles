@@ -1,5 +1,32 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  mounts = {
+    dropbox-personal = "Personal Dropbox";
+    dropbox-work = "Work Dropbox";
+    gdrive = "GDrive";
+  };
+  mountService = _: remote: {
+    description = "Mount ${remote} with rclone";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    unitConfig.ConditionUser = "hadijatrojer";
+    environment.PATH = lib.mkForce config.security.wrapperDir;
+    preStart = ''
+      ${pkgs.coreutils}/bin/mkdir -p -- "$HOME/${remote}"
+    '';
+    serviceConfig = {
+      ExecStart = ''${lib.getExe pkgs.rclone} mount "${remote}:" "%h/${remote}" --vfs-cache-mode full --dir-cache-time 5000h --vfs-cache-max-age 5000h'';
+      Restart = "on-failure";
+      RestartSec = "1min";
+    };
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -7,6 +34,8 @@
   ];
 
   networking.hostName = "gardenpc";
+
+  systemd.user.services = lib.mapAttrs mountService mounts;
 
   services.displayManager.noctalia-greeter = {
     cursorTheme.package = pkgs.adwaita-icon-theme;
