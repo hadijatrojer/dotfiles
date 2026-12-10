@@ -113,6 +113,12 @@
     settings.Resolve.ResolveUnicastSingleLabel = "yes";
   };
 
+  # Power management (matches Fedora's balanced default + PPD D-Bus API).
+  services.tuned = {
+    enable = true;
+    ppdSupport = true;
+  };
+
   # Power button suspends on short press, powers off on long press.
   services.logind.settings.Login = {
     HandlePowerKey = "suspend";
