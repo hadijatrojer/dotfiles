@@ -17,6 +17,9 @@ export HISTSIZE=1048576
 [[ -n "${TTY:-}" ]] && export GPG_TTY="$TTY"
 export ELECTRON_OZONE_PLATFORM_HINT=auto
 
+# The right prompt already shows when a direnv environment is active.
+export DIRENV_LOG_FORMAT=""
+
 bat_cmd=""
 if command -v bat >/dev/null 2>&1; then
   bat_cmd="bat"

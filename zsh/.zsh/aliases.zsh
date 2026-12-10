@@ -27,3 +27,13 @@ alias sless='less'
 # Markdown reader and diff review.
 alias m='ramble'
 alias d='debrief'
+
+n() {
+  if (( $# == 0 )); then
+    print -u2 'usage: n <package> [args...]'
+    return 1
+  fi
+  local package=$1
+  shift
+  command nix run "nixpkgs#$package" -- "$@"
+}

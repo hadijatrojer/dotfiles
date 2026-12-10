@@ -15,6 +15,14 @@
 _dotfiles_mise_shims="$HOME/.local/share/mise/shims"
 if [[ -f /etc/NIXOS ]]; then
   path=("${(@)path:#$_dotfiles_mise_shims}")
+  # Agent shells can inherit the NixOS setup flag with a stripped PATH.
+  for _dotfiles_nix_bin in /run/current-system/sw/bin /run/wrappers/bin; do
+    case ":$PATH:" in
+      *":$_dotfiles_nix_bin:"*) ;;
+      *) path=("$_dotfiles_nix_bin" "${path[@]}") ;;
+    esac
+  done
+  unset _dotfiles_nix_bin
 elif [[ -d "$_dotfiles_mise_shims" ]]; then
   case ":$PATH:" in
     *":$_dotfiles_mise_shims:"*) ;;

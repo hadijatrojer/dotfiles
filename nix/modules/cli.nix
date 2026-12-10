@@ -45,7 +45,6 @@ in
       fzf
       gdu
       ripgrep
-      tokei
       tree-sitter
       zoxide
 
