@@ -12,7 +12,6 @@ let
     [
       mu3
       mule
-      murmur
       museum
       muzzle
     ]
@@ -33,7 +32,6 @@ let
         }
       }
 
-      step murmur init
       step mu3 init
       step muzzle init
       if [ -f "''${MUSEUM_CONFIG:-$HOME/.config/museum/config.toml}" ]; then

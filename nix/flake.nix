@@ -41,10 +41,6 @@
       url = "github:mu-crew/mule";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    murmur = {
-      url = "github:mu-crew/murmur";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     museum = {
       url = "github:mu-crew/museum";
       inputs.nixpkgs.follows = "nixpkgs";

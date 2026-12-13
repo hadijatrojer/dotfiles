@@ -104,26 +104,6 @@
         "type": "github"
       }
     },
-    "murmur": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796639688,
-        "narHash": "sha256-xKn2eI2zg1olpI5uO5CsqEzk6QBGBr9+SBWuC9D+Tsc=",
-        "owner": "mu-crew",
-        "repo": "murmur",
-        "rev": "66ceecec983b2157bf0ec8b7e0ac1c8f450e9cc5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mu-crew",
-        "repo": "murmur",
-        "type": "github"
-      }
-    },
     "museum": {
       "inputs": {
         "nixpkgs": [
@@ -235,7 +215,6 @@
         "mdroots": "mdroots",
         "mu3": "mu3",
         "mule": "mule",
-        "murmur": "murmur",
         "museum": "museum",
         "muzzle": "muzzle",
         "nixpkgs": "nixpkgs",
