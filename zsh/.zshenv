@@ -1,7 +1,6 @@
 # Read by EVERY zsh, including non-interactive ones. .zshrc is not: it is
 # interactive-only, so `ssh host node -v` finds nothing even when mise has
-# node installed. That breaks any tool that shells out over ssh — murmur's
-# collector runs `ssh <target> murmur export` with no tty and no login shell.
+# node installed. Shims make mise tools available to remote commands over SSH.
 #
 # mise ships shims for exactly this case: a directory of thin wrappers that
 # resolve the active version without needing `mise activate`. Putting them on

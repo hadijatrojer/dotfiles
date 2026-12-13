@@ -33,8 +33,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    mu = {
-      url = "github:mu-crew/mu";
+    mu3 = {
+      url = "github:mu-crew/mu3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mule = {
@@ -52,10 +52,6 @@
     muzzle = {
       url = "github:mu-crew/muzzle";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mu-crew-dotfiles = {
-      url = "github:mu-crew/dotfiles";
-      flake = false;
     };
     rex-release = {
       url = "file+https://blob.superlogical.com/api/releases/rex/stable";

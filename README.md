@@ -63,9 +63,10 @@ and flags Rex upgrades that may need a manual restart. For an authenticated
 one-off fetch, use `gh-nix nix ...` or `gh-nix nh ...` from your normal shell.
 The system flake also packages the headless T3 Code command as `t3`.
 
-The system flake installs Pi and the mu-crew tools. The `crew-init` user unit
-runs setup at login and after upgrades to the crew packages. The
-`pi-local-model` user unit installs Pi's llama-swap discovery extension.
+The system flake installs mu3 for orchestration in T3 Code. The `crew-init`
+user unit runs `mu3 init` at login and after crew upgrades, and registers the
+Mule, Muzzle, and Museum extensions for Pi. Check setup with `mu3 doctor --deep`.
+The `pi-local-model` user unit installs Pi's llama-swap discovery extension.
 Pi reads the model catalog from `127.0.0.1:11435`, where llama-swap serves
 Ornith-1.5-9B on demand. Use
 `pi --provider llama-swap --model ornith-1.5-9b` to select it explicitly.

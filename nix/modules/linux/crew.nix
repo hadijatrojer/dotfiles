@@ -10,7 +10,7 @@ let
   crewPackages = map (input: input.packages.${system}.default) (
     with inputs;
     [
-      mu
+      mu3
       mule
       murmur
       museum
@@ -22,13 +22,34 @@ let
     runtimeInputs = crewPackages ++ [
       pkgs-unstable.pi-coding-agent
       pkgs.coreutils
-      pkgs.gnugrep
       pkgs.systemd
     ];
-    # The pinned script negates the command before capturing its status.
-    text = builtins.replaceStrings [ ''if ! "$@"; then'' ] [ ''if "$@"; then return 0; else'' ] (
-      builtins.readFile "${inputs.mu-crew-dotfiles}/scripts/crew-init"
-    );
+    text = ''
+      failed=0
+      step() {
+        "$@" || {
+          echo "crew-init: $* failed (exit $?)" >&2
+          failed=1
+        }
+      }
+
+      step murmur init
+      step mu3 init
+      step muzzle init
+      if [ -f "''${MUSEUM_CONFIG:-$HOME/.config/museum/config.toml}" ]; then
+        step museum init --no-sync
+      fi
+      step mule init
+
+      share=/run/current-system/sw/share/pi
+      for tool in mule muzzle museum; do
+        if [ -d "$share/$tool" ]; then
+          step pi install "$share/$tool"
+        fi
+      done
+
+      exit "$failed"
+    '';
   };
 in
 {

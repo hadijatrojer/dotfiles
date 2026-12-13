@@ -51,6 +51,10 @@ let
         case "$arg" in
           --) break ;;
           -n|--dry|-h|--help) dry_run=1 ;;
+          -u|--update)
+            # Refresh mutable release URLs even when the fetch cache is warm.
+            export NIX_CONFIG="''${NIX_CONFIG:+$NIX_CONFIG"$'\n'"}tarball-ttl = 0"
+            ;;
         esac
       done
 

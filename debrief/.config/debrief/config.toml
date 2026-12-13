@@ -112,7 +112,6 @@ tmux_zoom = true
 ## DEBRIEF_ROOT set). An empty command, a failure, or a 10 s timeout copies
 ## it to the clipboard instead. Once delivered, the sent comments leave
 ## the batch; on an error they stay and the status line says why.
-##   command = ["sh", "-c", "mu agent send worker-1 \"$(cat)\""]
 ## `preamble` replaces the export's opening paragraph ("" drops it):
 ##   preamble = "Please address these review comments."
 # [send]
