@@ -154,6 +154,7 @@ in
     cursorTheme.package = pkgs.adwaita-icon-theme;
     settings = {
       cursor.size = 24;
+      idle.timeout = 300;
       appearance = {
         # Greeter 1.7.1 always renders named schemes in dark mode.
         # Select Synced with the upstream Noctalia light palette pinned here.
