@@ -60,7 +60,35 @@ in
 
   environment.systemPackages = [ rex ];
 
+  services.tailscale.extraSetFlags = [ "--operator=hadijatrojer" ];
+  # Apply operator changes on switch even when tailscaled is already running.
+  systemd.services.tailscaled-set.wantedBy = [ "multi-user.target" ];
+
   systemd.user.services = lib.mapAttrs mountService mounts // {
+    t3code = {
+      description = "T3 Code server";
+      wantedBy = [ "default.target" ];
+      # Leave active agent sessions running across system upgrades.
+      restartIfChanged = false;
+      unitConfig.ConditionUser = "hadijatrojer";
+      environment = {
+        PATH = lib.mkForce "%h/.local/bin:/run/wrappers/bin:/run/current-system/sw/bin";
+        T3CODE_HOME = "%h/.t3";
+      };
+      serviceConfig = {
+        WorkingDirectory = "%h";
+        EnvironmentFile = "-%h/.t3/service.env";
+        ExecStart = "/run/current-system/sw/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve";
+        KillMode = "mixed";
+        OOMPolicy = "continue";
+        Restart = "always";
+        RestartSec = "5s";
+        CPUWeight = 1000;
+        IOWeight = 1000;
+        MemoryLow = "1536M";
+        OOMScoreAdjust = 100;
+      };
+    };
     rex = {
       description = "Rex personal server";
       requires = [ "rex.socket" ];
@@ -187,6 +215,7 @@ in
 
   users.users.hadijatrojer = {
     isNormalUser = true;
+    linger = true;
     uid = 1000;
     shell = pkgs.zsh;
     extraGroups = [
