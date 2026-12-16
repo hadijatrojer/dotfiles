@@ -11,6 +11,16 @@ let
   swaywardPkg = inputs.swayward.packages.${system}.default;
   sessionData = "${config.services.displayManager.sessionData.desktops}/share";
   greeter = config.services.displayManager.noctalia-greeter;
+  euroOffice = pkgs.euro-office-desktopeditors.override {
+    stdenv = pkgs.stdenv // {
+      mkDerivation =
+        args:
+        (pkgs.stdenv.mkDerivation args).overrideAttrs (old: {
+          # Let Euro-Office choose native Wayland or X11 for the current session.
+          preFixup = lib.replaceStrings [ ''--set QT_QPA_PLATFORM "xcb"'' ] [ "" ] old.preFixup;
+        });
+    };
+  };
   # NixOS systemd.user.services resets PATH to a minimal store-only path unless
   # overridden; scripts under sway/ need ~/.local/bin + system sw.
   userPath = lib.mkForce "%h/.local/bin:/run/wrappers/bin:/run/current-system/sw/bin";
@@ -118,7 +128,7 @@ in
     (zoom-us.override { wlrXdgDesktopPortalSupport = true; })
     cider-2
     vscode
-    onlyoffice-desktopeditors
+    euroOffice
     chatgpt
     satty
     wl-clipboard
@@ -134,6 +144,15 @@ in
     xdg-terminal-exec
     xdg-user-dirs
   ];
+
+  xdg.mime.defaultApplications = lib.genAttrs [
+    "application/msword"
+    "application/vnd.ms-excel"
+    "application/vnd.ms-powerpoint"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  ] (_: "euro-office-euro-office.desktop");
 
   systemd.user.targets.sway-session.wants = [
     "noctalia.service"
