@@ -1,13 +1,12 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 
 let
-  rex = import ../../pkgs/rex-server.nix { inherit inputs lib pkgs; };
+  rex = import ../../pkgs/rex-server.nix { inherit pkgs; };
   mounts = {
     dropbox-personal = "Personal Dropbox";
     dropbox-work = "Work Dropbox";

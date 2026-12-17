@@ -53,11 +53,16 @@ readings alone cannot attribute changes to a process.
 
 ## Changes and commits
 
-- During flake maintenance, check the latest stable releases of [Luciole](https://github.com/noctalia-dev/luciole/releases)
-  and [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter/releases).
-  Review release notes before bumping Luciole's tag in `nix/flake.nix`.
-  For Greeter, compare upstream with the version in the pinned host Nixpkgs
-  and flag any useful release that has yet to land there.
+- Keep flake inputs locked. During every flake maintenance task, check the latest
+  stable releases of [Luciole](https://github.com/noctalia-dev/luciole/releases)
+  [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter/releases),
+  and [Rex](https://blob.superlogical.com/api/releases/rex/stable)
+  against the versions gardenpc actually builds. Tell the user when an
+  upstream release is newer, including the installed and upstream versions and
+  relevant release notes. Check other inputs involved in the task against their
+  configured upstream refs or release feeds and report newer revisions as well.
+  Update the relevant refs, lock entries, or Rex archive URL and SHA-256
+  when the user asks for an update.
 - Keep credentials out of Git. Parameterize or document host-specific paths,
   wallpapers, and outputs. Prefer user services and repo-managed overrides,
   with relative symlinks in `*.target.wants/` where practical.

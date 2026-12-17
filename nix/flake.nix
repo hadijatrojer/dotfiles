@@ -11,8 +11,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {
-      url = "github:noctalia-dev/luciole/v1.1.0";
+      url = "github:noctalia-dev/luciole/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
+      flake = false;
     };
 
     # Personal CLI flakes
@@ -48,10 +52,6 @@
     muzzle = {
       url = "github:mu-crew/muzzle";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    rex-release = {
-      url = "file+https://blob.superlogical.com/api/releases/rex/stable";
-      flake = false;
     };
     t3code-sums = {
       url = "file+https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS";

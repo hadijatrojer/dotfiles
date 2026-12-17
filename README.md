@@ -63,6 +63,10 @@ and flags Rex upgrades that may need a manual restart. For an authenticated
 one-off fetch, use `gh-nix nix ...` or `gh-nix nh ...` from your normal shell.
 The system flake also packages the headless T3 Code command as `t3`.
 
+Luciole and Noctalia Greeter use explicit stable release tags in `nix/flake.nix`.
+The lockfile records their exact sources. The Rex package records its stable
+archive URL and SHA-256 in `nix/pkgs/rex-server.nix`.
+
 The system flake installs mu3 for orchestration in T3 Code. The `crew-init`
 user unit runs `mu3 init` at login and after crew upgrades, and registers the
 Mule, Muzzle, and Museum extensions for Pi. Check setup with `mu3 doctor --deep`.

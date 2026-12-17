@@ -27,16 +27,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796736817,
-        "narHash": "sha256-xAcx7kw0XKDF33/76PbunuN19CEMWNm08Wsde/cvU48=",
+        "lastModified": 1797257131,
+        "narHash": "sha256-OrLo4gV0JF9kNYSeZpy0Vk8KW3YjuUJMsdZsdd/wTZQ=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "cee9d89f85be28be2a7439f300edaccf13da9454",
+        "rev": "0005e9057087d3924fe3b6f061bb8d81057f8e19",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
-        "ref": "v1.1.0",
+        "ref": "v1.2.0",
         "repo": "luciole",
         "type": "github"
       }
@@ -162,17 +162,34 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "noctalia-greeter": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797257044,
+        "narHash": "sha256-Q6zDDUanMwSYgIL3VQfwHMN7pnUv/VYac1R3uCHFVYo=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "rev": "559bb9691e0ead9fecc19a7e6bc3dcb176ee10bf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v1.7.3",
+        "repo": "noctalia-greeter",
         "type": "github"
       }
     },
@@ -196,18 +213,6 @@
         "type": "github"
       }
     },
-    "rex-release": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-ghZJ5SjFNQAQTr/2DW4CYF4ddLdkrYDOnSWxp8bbv3w=",
-        "type": "file",
-        "url": "https://blob.superlogical.com/api/releases/rex/stable"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://blob.superlogical.com/api/releases/rex/stable"
-      }
-    },
     "root": {
       "inputs": {
         "debrief": "debrief",
@@ -219,8 +224,8 @@
         "muzzle": "muzzle",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "noctalia-greeter": "noctalia-greeter",
         "ramble": "ramble",
-        "rex-release": "rex-release",
         "swayward": "swayward",
         "t3code-sums": "t3code-sums",
         "vtmux": "vtmux"
