@@ -1,6 +1,6 @@
 # PATH configuration
 export PATH="/usr/local/sbin:$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$HOME/go/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 # Let the terminal emulator set TERM. Fall back only when the current value has
 # no matching terminfo entry, which is common over SSH.

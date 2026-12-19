@@ -11,6 +11,9 @@ let
     name = "Ornith 1.5 9B (gardenpc)";
     contextWindow = 8192;
     maxTokens = 2048;
+    # Set to a compatible drafter GGUF to enable speculative decoding.
+    draftFile = null;
+    draftType = "draft-simple";
   };
   port = 11435;
   weights = pkgs.fetchurl {
@@ -111,14 +114,20 @@ in
           reasoning = true;
           input = [ "text" ];
         };
-        cmd = lib.concatStringsSep " " [
-          "${pkgs-unstable.llama-cpp-vulkan}/bin/llama-server"
-          "--host 127.0.0.1 --port ${"$"}{PORT}"
-          "--model ${weights} --alias ${model.id}"
-          "--ctx-size ${toString model.contextWindow} --parallel 1 --jinja"
-          "--load-mode mmap --fit on --fit-target 1024"
-          "--temp 0.6 --top-p 0.95"
-        ];
+        cmd = lib.concatStringsSep " " (
+          [
+            "${pkgs-unstable.llama-cpp-vulkan}/bin/llama-server"
+            "--host 127.0.0.1 --port ${"$"}{PORT}"
+            "--model ${weights} --alias ${model.id}"
+            "--ctx-size ${toString model.contextWindow} --parallel 1 --jinja"
+            "--load-mode mmap --fit on --fit-target 1024"
+            "--temp 0.6 --top-p 0.95"
+          ]
+          ++ lib.optionals (model.draftFile != null) [
+            "--spec-type ${lib.escapeShellArg model.draftType}"
+            "--spec-draft-model ${lib.escapeShellArg (toString model.draftFile)}"
+          ]
+        );
       };
     };
   };
