@@ -20,27 +20,6 @@
         "type": "github"
       }
     },
-    "luciole": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797257131,
-        "narHash": "sha256-OrLo4gV0JF9kNYSeZpy0Vk8KW3YjuUJMsdZsdd/wTZQ=",
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "rev": "0005e9057087d3924fe3b6f061bb8d81057f8e19",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "v1.2.0",
-        "repo": "luciole",
-        "type": "github"
-      }
-    },
     "mdroots": {
       "inputs": {
         "nixpkgs": [
@@ -176,23 +155,6 @@
         "type": "github"
       }
     },
-    "noctalia-greeter": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797257044,
-        "narHash": "sha256-Q6zDDUanMwSYgIL3VQfwHMN7pnUv/VYac1R3uCHFVYo=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia-greeter",
-        "rev": "559bb9691e0ead9fecc19a7e6bc3dcb176ee10bf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "v1.7.3",
-        "repo": "noctalia-greeter",
-        "type": "github"
-      }
-    },
     "ramble": {
       "inputs": {
         "nixpkgs": [
@@ -216,7 +178,6 @@
     "root": {
       "inputs": {
         "debrief": "debrief",
-        "luciole": "luciole",
         "mdroots": "mdroots",
         "mu3": "mu3",
         "mule": "mule",
@@ -224,7 +185,6 @@
         "muzzle": "muzzle",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "noctalia-greeter": "noctalia-greeter",
         "ramble": "ramble",
         "swayward": "swayward",
         "vtmux": "vtmux"

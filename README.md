@@ -46,8 +46,8 @@ For one-off tools in Zsh, use `n <package> [args…]`, such as `n tokei`.
 Run any target from the dev shell or use `nix develop --command make all`.
 
 The system flake in `nix/` manages gardenpc on NixOS 26.11 stable. Codex,
-Jujutsu, Neovim, Pi, uv, Yazi, and llama.cpp use its separate `nixpkgs-unstable`
-input. Update that pin independently with `nix flake update --flake ./nix nixpkgs-unstable`.
+Jujutsu, Luciole, Neovim, Noctalia Greeter, Pi, uv, Yazi, and llama.cpp use its
+separate `nixpkgs-unstable` input. Update that pin independently with `nix flake update --flake ./nix nixpkgs-unstable`.
 Other projects can declare their own language servers and tool versions in
 their dev shells.
 
@@ -66,9 +66,8 @@ Run `make nix-bump-t3code` to refresh its pin and `make nix-bump-rex` to
 refresh the Rex pin. Review the changes in `nix/manifests/` before building
 or switching Gardenpc.
 
-Luciole and Noctalia Greeter use explicit stable release tags in `nix/flake.nix`.
-The lockfile records their exact sources. The Rex package records its stable
-archive URL and SHA-256 in `nix/manifests/rex.json`.
+The Rex package records its stable archive URL and SHA-256 in
+`nix/manifests/rex.json`.
 
 The system flake installs mu3 for orchestration in T3 Code. The `crew-init`
 user unit runs `mu3 init` at login and after crew upgrades, and registers the

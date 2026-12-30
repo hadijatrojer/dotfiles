@@ -3,16 +3,13 @@
   inputs,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
   swaywardPkg = inputs.swayward.packages.${system}.default;
-  greeterSource = inputs.noctalia-greeter;
-  greeterVersion = builtins.head (
-    builtins.match ".*version: '([^']+)'.*" (builtins.readFile "${greeterSource}/meson.build")
-  );
   sessionData = "${config.services.displayManager.sessionData.desktops}/share";
   greeter = config.services.displayManager.noctalia-greeter;
   euroOffice = pkgs.euro-office-desktopeditors.override {
@@ -57,10 +54,7 @@ in
 
   services.displayManager.noctalia-greeter = {
     enable = true;
-    package = pkgs.noctalia-greeter.overrideAttrs {
-      version = greeterVersion;
-      src = greeterSource;
-    };
+    package = pkgs-unstable.noctalia-greeter;
     settings.keyboard.layout = "gb";
   };
 
@@ -129,7 +123,7 @@ in
     # Compositor / session stack
     swaywardPkg
     swaylock
-    inputs.luciole.packages.${system}.default
+    pkgs-unstable.luciole
     noctalia
     foot
     google-chrome

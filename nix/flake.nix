@@ -10,14 +10,6 @@
       url = "github:swayward-wm/swayward/a93614a59f0e980e64d4a6d0d75f93a35cbb107a";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    luciole = {
-      url = "github:noctalia-dev/luciole/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
-      flake = false;
-    };
 
     # Personal CLI flakes
     vtmux = {
