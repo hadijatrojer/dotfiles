@@ -15,6 +15,7 @@ SHELL_FILES = git ls-files -z -- $(SHELL_PATHS)
 NIX_FILES = git ls-files -z -- '*.nix'
 
 .PHONY: all check-all test lint format-check format check-nix check-nix-format
+.PHONY: nix-bump-t3code nix-bump-rex
 
 all: test lint format-check check-nix
 
@@ -49,3 +50,9 @@ format:
 	$(PYTHON_FILES) | xargs -0r ruff format --isolated
 	$(SHELL_FILES) | xargs -0r shfmt -i 2 -w
 	$(NIX_FILES) | xargs -0r nixfmt
+
+nix-bump-t3code:
+	$(PYTHON) nix/scripts/bump-manifest.py t3code
+
+nix-bump-rex:
+	$(PYTHON) nix/scripts/bump-manifest.py rex

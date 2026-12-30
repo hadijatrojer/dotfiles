@@ -1,11 +1,13 @@
 { pkgs }:
 
+let
+  release = builtins.fromJSON (builtins.readFile ../manifests/rex.json);
+in
 pkgs.stdenvNoCC.mkDerivation {
   pname = "rex-server";
-  version = "1.0.1";
+  inherit (release) version;
   src = pkgs.fetchurl {
-    url = "https://blob.superlogical.com/download/rex/stable/fd6318a2a8b1aeb29f554dc25d55aaaa8febbdb0/rex-linux-amd64.tar.gz";
-    sha256 = "5edbd023e837b88cc376b547ac0c8408091930ba61cb941e5b429da1e22a19ac";
+    inherit (release) url sha256;
   };
   sourceRoot = ".";
   nativeBuildInputs = [ pkgs.autoPatchelfHook ];
