@@ -253,24 +253,46 @@
         "type": "github"
       }
     },
-    "swayward": {
+    "rust-overlay_4": {
       "inputs": {
         "nixpkgs": [
+          "swayward",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796111666,
-        "narHash": "sha256-CeemqDHguuvShPnOCpS5zfepainbeUv9m+e4eL7ytSw=",
+        "lastModified": 1796551691,
+        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "swayward": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_4"
+      },
+      "locked": {
+        "lastModified": 1798586793,
+        "narHash": "sha256-wN0vzEcmAck5lFS3COPHSi+GiaxT0wKbgZq0ViyZ3y4=",
         "owner": "swayward-wm",
         "repo": "swayward",
-        "rev": "a93614a59f0e980e64d4a6d0d75f93a35cbb107a",
+        "rev": "60eb2019fe6a2d6379a3f30d1dff36807d466d20",
         "type": "github"
       },
       "original": {
         "owner": "swayward-wm",
+        "ref": "main",
         "repo": "swayward",
-        "rev": "a93614a59f0e980e64d4a6d0d75f93a35cbb107a",
         "type": "github"
       }
     },

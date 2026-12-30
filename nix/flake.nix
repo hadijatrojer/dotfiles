@@ -7,7 +7,7 @@
 
     # Compositors / lockscreen (follow host nixpkgs so glibc/Mesa match /run/opengl-driver)
     swayward = {
-      url = "github:swayward-wm/swayward/a93614a59f0e980e64d4a6d0d75f93a35cbb107a";
+      url = "github:swayward-wm/swayward/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
