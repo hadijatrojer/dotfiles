@@ -6,15 +6,30 @@ if command -v eza >/dev/null 2>&1; then
   alias l='eza -lahG --icons=auto --no-permissions --no-user'
 fi
 
-# General aliases
-alias -g F='| fzf'
-alias -g H='| head'
-alias -g T='| tail'
-alias -g G='| grep'
-alias -g L='| less'
-alias -g LL='2>&1 | less'
-alias -g NE='2> /dev/null'
-alias -g NUL='> /dev/null 2>&1'
+# Let jq finish reading before less takes control of the terminal.
+_jq_less() {
+  local output
+  output=$(mktemp) || return
+  {
+    jq -C . > "$output" || return
+    if [[ -s "$output" ]]; then
+      less -RF "$output"
+    fi
+  } always {
+    rm -f -- "$output"
+  }
+}
+
+# Prefix global aliases so ordinary arguments stay literal.
+alias -g ,f='| fzf'
+alias -g ,h='| head'
+alias -g ,t='| tail'
+alias -g ,g='| grep --color=auto'
+alias -g ,j='| _jq_less'
+alias -g ,l='| less -RF'
+alias -g ,ll='2>&1 | less -RF'
+alias -g ,ne='2> /dev/null'
+alias -g ,nul='> /dev/null 2>&1'
 
 alias port_forward='ssh -L 8081:localhost:8081 dev'
 alias serve='python3 -m http.server 8081'

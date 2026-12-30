@@ -53,10 +53,6 @@
       url = "github:mu-crew/muzzle";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    t3code-sums = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS";
-      flake = false;
-    };
   };
 
   outputs =

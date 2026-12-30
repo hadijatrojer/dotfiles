@@ -1,6 +1,5 @@
 {
   inputs,
-  lib,
   pkgs,
   pkgs-unstable,
   ...
@@ -9,7 +8,7 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
 
-  t3Cli = import ../pkgs/t3-cli.nix { inherit inputs lib pkgs; };
+  t3Cli = import ../pkgs/t3-cli.nix { inherit pkgs; };
 
   personalPackages = [
     t3Cli

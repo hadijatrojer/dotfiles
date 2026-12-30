@@ -1,22 +1,14 @@
-{
-  inputs,
-  lib,
-  pkgs,
-}:
+{ pkgs }:
 
 let
-  t3Release = lib.findFirst (match: match != null) (throw "T3 checksums lack a Linux x64 CLI") (
-    map (builtins.match "^([0-9a-f]{64})[[:space:]]+\\*?(t3-([0-9][^[:space:]]*)-linux-x64\\.tar\\.gz)$") (
-      lib.splitString "\n" (builtins.readFile inputs.t3code-sums)
-    )
-  );
+  release = builtins.fromJSON (builtins.readFile ../manifests/t3code.json);
 in
 pkgs.stdenvNoCC.mkDerivation rec {
   pname = "t3-cli";
-  version = builtins.elemAt t3Release 2;
+  inherit (release) version;
   src = pkgs.fetchurl {
-    url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/${builtins.elemAt t3Release 1}";
-    sha256 = builtins.elemAt t3Release 0;
+    url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/${release.filename}";
+    inherit (release) sha256;
   };
   nativeBuildInputs = [ pkgs.autoPatchelfHook ];
   buildInputs = [ pkgs.stdenv.cc.cc.lib ];

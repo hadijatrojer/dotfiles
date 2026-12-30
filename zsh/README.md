@@ -21,3 +21,9 @@ This package keeps the interactive shell config modular without depending on
   `~/.local/share/zsh-plugins/` or the legacy `~/.oh-my-zsh/custom/plugins/`
   path.
 - The prompt uses Catppuccin Latte colors to stay aligned with `THEME.md`.
+  A blue snowflake marks an active direnv or Nix environment. A red snowflake
+  marks a blocked or failed direnv load, including a nix-direnv fallback.
+- Global pipe aliases use a comma prefix. Use `,f`, `,h`, `,t`, and `,g` for
+  fzf, head, tail, and grep. Use `,j` to page formatted JSON, `,l` to page
+  stdout, and `,ll` to page stdout and stderr together. Use `,ne` to discard
+  stderr and `,nul` to discard both streams.

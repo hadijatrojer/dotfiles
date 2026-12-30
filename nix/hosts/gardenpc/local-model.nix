@@ -17,7 +17,7 @@ let
   };
   port = 11435;
   weights = pkgs.fetchurl {
-    url = "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf";
+    url = "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/abdd624b12ebf020b767fff532ff44fe552b28c3/Ornith-1.5-9B-Q4_K_M.gguf";
     sha256 = "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6";
   };
   baseUrl = "http://127.0.0.1:${toString port}/v1";

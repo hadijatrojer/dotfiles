@@ -227,7 +227,6 @@
         "noctalia-greeter": "noctalia-greeter",
         "ramble": "ramble",
         "swayward": "swayward",
-        "t3code-sums": "t3code-sums",
         "vtmux": "vtmux"
       }
     },
@@ -313,18 +312,6 @@
         "repo": "swayward",
         "rev": "a93614a59f0e980e64d4a6d0d75f93a35cbb107a",
         "type": "github"
-      }
-    },
-    "t3code-sums": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-UGaCahwfABXw+vRV3Xv9XrEOQTJn5zMr82g02SyiYPQ=",
-        "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/latest/download/SHA256SUMS"
       }
     },
     "vtmux": {

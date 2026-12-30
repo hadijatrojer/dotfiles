@@ -62,6 +62,8 @@ such as `--dry` and `--update` to `nh os switch`, reports failed user units,
 and flags Rex upgrades that may need a manual restart. For an authenticated
 one-off fetch, use `gh-nix nix ...` or `gh-nix nh ...` from your normal shell.
 The system flake also packages the headless T3 Code command as `t3`.
+To update it, record the version, Linux x64 CLI filename, and its SHA-256 from
+that version's release checksums in `nix/manifests/t3code.json`.
 
 Luciole and Noctalia Greeter use explicit stable release tags in `nix/flake.nix`.
 The lockfile records their exact sources. The Rex package records its stable
