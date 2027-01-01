@@ -110,6 +110,9 @@ in
     algorithm = "zstd";
   };
 
+  # Skip optional package documentation while keeping man and Info pages.
+  documentation.doc.enable = false;
+
   # Flakes, store optimisation & GC
   nix.channel.enable = false;
   nix.settings.experimental-features = [
